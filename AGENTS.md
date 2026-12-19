@@ -10,7 +10,7 @@
 | 항목 | 값 |
 |---|---|
 | **앱 이름** | 파츠노트 (PartsNote · 패키지 `com.cosmo.partsnote`) |
-| **현재 버전** | `v3.1.16` (`versionCode = 3116`, `versionName = "3.1.16"`) |
+| **현재 버전** | `v3.1.17` (`versionCode = 3117`, `versionName = "3.1.17"`) |
 | **패키지명 (`applicationId`)** | `com.cosmo.partsnote` |
 | **아키텍처** | Android Native Kotlin (`WebView` + `WebViewAssetLoader` + `WorkManager`) + 모듈형 HTML/CSS/JS |
 | **Android SDK** | `compileSdk = 35`, `minSdk = 26`, `targetSdk = 35` |
@@ -127,6 +127,10 @@
 
 ## 4. 완료된 작업 이력 (Release History)
 
+- **`v3.1.17` (Build 3117)**
+  - **장바구니 [선택] 버튼 다중 선택 삭제 진입 경로 추가**:
+    - `tab_counter.js`, `event_delegation.js`, `tabs.css`: 장바구니 목록 상단에 안내 문구 + `[선택]` 버튼(`enterCartSelectionMode`)을 추가해 롱프레스 없이도 선택 모드 진입. `_cartSelectionModeOn` 플래그로 선택 0개 상태에서도 선택 모드를 유지하고(`isCartSelectionMode`), 선택 0개일 때 `[선택 삭제]` 비활성화, 취소·삭제·장바구니 비움 시 플래그 해제.
+    - `event_delegation.js`: 롱프레스 후 손을 뗄 때 click이 발생하지 않는 경우(Android는 롱프레스 후 click을 보내지 않을 수 있음) 450ms 클릭 차단이 사용자의 다음 탭을 삼키던 문제를 `clearCartClickGuardOnNewGesture()`(새 `pointerdown`/`touchstart` 시 차단 해제)로 수정.
 - **`v3.1.16` (Build 3116)**
   - **실기기(Android WebView) 장바구니 2초 롱프레스 미동작 수정**:
     - `WebViewConfigurator.kt`: `webView.setOnLongClickListener`로 입력창(`HitTestResult.EDIT_TEXT_TYPE`)을 제외한 영역의 WebView 기본 롱프레스(선택·컨텍스트 메뉴·햅틱)를 소비해, 약 0.5초 시점에 웹 터치가 취소되던 경로를 차단(입력창 길게 눌러 붙여넣기는 유지).

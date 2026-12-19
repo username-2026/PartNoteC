@@ -8,7 +8,7 @@ import { closeDeleteConfirmModal, closeMaintLogAddModal, closeMpcDatePicker, exe
 import { addQuickKm, closeMaintEditModal, closeSpecEditModal, fillMaintEditWithToday, openMaintEditModal, openSpecEditModal, quickMarkMaintDoneToday, renderHomeKmDeltaBadge, saveHomeKmValue, saveHomeTireSpec, saveMaintEditModal, saveSpecEditModal, setActiveCarFuelType, setMaintExpensePeriod, setMaintFilterMode, toggleHideMaintItem, toggleMaintGroupAccordion, toggleMaintSortOrder } from "./maint_tab.js";
 import { closeFullPageWindow, closeModalOnBg, closeSideMenuDrawer, closeSideMenuOnBg, handleFullPageBack, openFullPageWindow, openSideMenuDrawer, switchTab } from "./navigation.js";
 import { closeBarcodeScannerModal, confirmStopCameraScan, dismissStopCameraPrompt, handleBarcodePhotoUploadScan, handleScannerViewfinderClick, openBarcodeScannerModal, processScannedBarcode, resetAllVerifiedStates, scanOneCountForItem, startRealCameraScan } from "./scanner.js";
-import { addOrUpdateCounterCartItem, addQuickPartFromCounterTab, cancelCartSelectionMode, CART_LONG_PRESS_MS, changeCartQty, clearAllCartItems, closeMechanicSummaryModal, closePhoneBriefModal, deleteSelectedCartItems, enterCartSelectionWithItem, openDetailModal, openMechanicSummaryModal, openPhoneBriefModal, removeFromCart, shareCartListNative, swapCartEntryToImproved, toggleCartItemSelection, toggleCounterCardExpand, toggleCounterPurchased, togglePhoneBriefCalled, toggleSelectAllCartItems, updateCartItemManualPrice } from "./tab_counter.js";
+import { addOrUpdateCounterCartItem, addQuickPartFromCounterTab, cancelCartSelectionMode, enterCartSelectionMode, CART_LONG_PRESS_MS, changeCartQty, clearAllCartItems, closeMechanicSummaryModal, closePhoneBriefModal, deleteSelectedCartItems, enterCartSelectionWithItem, openDetailModal, openMechanicSummaryModal, openPhoneBriefModal, removeFromCart, shareCartListNative, swapCartEntryToImproved, toggleCartItemSelection, toggleCounterCardExpand, toggleCounterPurchased, togglePhoneBriefCalled, toggleSelectAllCartItems, updateCartItemManualPrice } from "./tab_counter.js";
 import { addSingleSetItemToCounter, addWholeMaintSetToCounter, applySupersessionInRegModal, closeConfirmDeleteSetModal, closeCreateMaintSetModal, closePartCaptureOcrModal, confirmCreateMaintSet, confirmExecuteDeleteMaintSet, createInlineSetFromPartModal, deleteItemFromMaintSet, deleteMaintSetGroup, extractCandidatePartNumbersFromText, onRegPartNoLiveCheck, openCreateMaintSetModal, openPartCaptureOcrModal, readClipboardForPartRegistration, saveVerifiedPartToSet, selectClipboardCandidatePn, selectRegPartSourceOption, selectRegTargetSetOption, toggleAllMaintSetsAccordion, toggleInlineQuickSetCreator, toggleMaintSetAccordion, toggleRegPartSourceAccordion, toggleRegTargetSetAccordion } from "./tab_sets.js";
 import { copySinglePartNo, copyVinToClipboard, formatCommaInputElement } from "./utils_common.js";
 import { filterWizardGlobalModels, filterWizardModels, finishPostAddCarSetup, goAddCarWizardStep, handleVinSearch, onWizardVinInput, quickPickWizardModel, registerNewVehicle, requestDeleteMyCar, selectAllVehiclesMode, selectMyCar, selectWizardBrand, selectWizardFuelType, selectWizardModel, selectWizardSegment, selectWizardYear, toggleVinDecodeAccordion } from "./vin_and_garage.js";
@@ -123,6 +123,7 @@ import { filterWizardGlobalModels, filterWizardModels, finishPostAddCarSetup, go
       toggleSelectAllCartItems: () => toggleSelectAllCartItems(),
       deleteSelectedCartItems: () => deleteSelectedCartItems(),
       cancelCartSelectionMode: () => cancelCartSelectionMode(),
+      enterCartSelectionMode: () => enterCartSelectionMode(),
       removeFromCart: (el) => removeFromCart(Number(el.dataset.idx)),
       toggleCounterPurchased: (el) => toggleCounterPurchased(Number(el.dataset.idx)),
       swapCartEntryToImproved: (el) => swapCartEntryToImproved(Number(el.dataset.idx), el.dataset.newPn || ""),
@@ -254,6 +255,12 @@ import { filterWizardGlobalModels, filterWizardModels, finishPostAddCarSetup, go
       _cartLongPressFired = false;
       // 손을 뗀 직후 이어지는 click 이벤트까지만 차단
       _suppressCartClickUntil = Date.now() + 450;
+    }
+
+    // 새 터치/클릭 제스처가 시작되면(손을 이미 뗀 뒤) 이전 롱프레스의 클릭 차단을 해제해, 사용자의 다음 탭이 먹히지 않도록 합니다.
+    export function clearCartClickGuardOnNewGesture() {
+      if (_cartLongPressFired) return;
+      _suppressCartClickUntil = 0;
     }
 
     export function dispatchDelegatedClick(ev) {
@@ -478,6 +485,7 @@ import { filterWizardGlobalModels, filterWizardModels, finishPostAddCarSetup, go
       // 터치: touch* 이벤트로 롱프레스를 추적합니다.
       // Android WebView는 길게 누르기 제스처 인식 시 pointercancel을 보낼 수 있어, pointer 이벤트만으로는 타이머가 끊깁니다.
       document.addEventListener("touchstart", (ev) => {
+        clearCartClickGuardOnNewGesture();
         if (!ev.touches || ev.touches.length !== 1) {
           clearCartLongPress();
           return;
@@ -506,6 +514,7 @@ import { filterWizardGlobalModels, filterWizardModels, finishPostAddCarSetup, go
 
       document.addEventListener("pointerdown", (ev) => {
         if (ev.pointerType === "mouse" && ev.button !== 0) return;
+        clearCartClickGuardOnNewGesture();
         if (ev.pointerType !== "touch") {
           startCartLongPress(ev.target, ev.clientX, ev.clientY);
         }

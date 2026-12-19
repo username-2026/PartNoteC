@@ -29,6 +29,16 @@ export function getNoticeArchiveHtml() {
   return `
 <div class="mp-part-card" style="margin-bottom:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="mp-badge-blue">v3.1.16</span>
+            <span style="font-size:0.76rem; color:var(--mp-grey-500);">2026.12.18</span>
+          </div>
+          <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:6px;">안드로이드 폰에서 장바구니 길게 눌러 선택 삭제 동작 수정</h3>
+          <p style="font-size:0.84rem; color:var(--mp-grey-700); line-height:1.55;">
+            • <strong>길게 누르기 인식 보완</strong>: 안드로이드 기본 길게 누르기 동작 때문에 선택 모드가 켜지지 않던 문제를 보완했어요.
+          </p>
+        </div>
+<div class="mp-part-card" style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <span class="mp-badge-blue">v3.1.15</span>
             <span style="font-size:0.76rem; color:var(--mp-grey-500);">2026.12.18</span>
           </div>

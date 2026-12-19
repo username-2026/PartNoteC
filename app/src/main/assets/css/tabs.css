@@ -3392,6 +3392,25 @@
   border: 1.5px solid var(--accent-primary);
 }
 
+.mpc-cart-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 2px 10px;
+}
+
+.mpc-cart-list-hint {
+  font-size: 0.75rem;
+  color: var(--mp-grey-600);
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.mpc-cart-select-bar-btn:disabled {
+  opacity: 0.45;
+}
+
 .mpc-cart-select-count {
   font-size: 0.84rem;
   font-weight: 800;

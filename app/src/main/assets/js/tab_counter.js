@@ -142,9 +142,18 @@ import { clampCostValue, copyTextReliable, escapeHtmlSafe, formatCommaNumber, fo
     export const CART_LONG_PRESS_MS = 2000;
     const _expandedCounterPartIds = new Set();
     const _selectedCartPartIds = new Set();
+    // [선택] 버튼으로 진입한 경우 선택 항목이 0개여도 선택 모드를 유지합니다.
+    let _cartSelectionModeOn = false;
 
     export function isCartSelectionMode() {
-      return _selectedCartPartIds.size > 0;
+      return _cartSelectionModeOn || _selectedCartPartIds.size > 0;
+    }
+
+    export function enterCartSelectionMode() {
+      if (store.cart.length === 0) return;
+      _cartSelectionModeOn = true;
+      renderCounterView();
+      showToast("삭제할 품목을 눌러 선택해 주세요");
     }
 
     export function toggleCartItemSelection(partId) {
@@ -159,7 +168,8 @@ import { clampCostValue, copyTextReliable, escapeHtmlSafe, formatCommaNumber, fo
 
     export function enterCartSelectionWithItem(partId) {
       if (!partId) return;
-      const wasSelecting = _selectedCartPartIds.size > 0;
+      const wasSelecting = isCartSelectionMode();
+      _cartSelectionModeOn = true;
       _selectedCartPartIds.add(partId);
       if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
         try { navigator.vibrate(35); } catch (e) {}
@@ -182,7 +192,8 @@ import { clampCostValue, copyTextReliable, escapeHtmlSafe, formatCommaNumber, fo
     }
 
     export function cancelCartSelectionMode() {
-      if (_selectedCartPartIds.size === 0) return;
+      if (!isCartSelectionMode()) return;
+      _cartSelectionModeOn = false;
       _selectedCartPartIds.clear();
       renderCounterView();
     }
@@ -200,6 +211,7 @@ import { clampCostValue, copyTextReliable, escapeHtmlSafe, formatCommaNumber, fo
       });
       const deletedCount = beforeLen - store.cart.length;
       _selectedCartPartIds.clear();
+      _cartSelectionModeOn = false;
       persistAllStateToStorage();
       updateAllViews();
       if (typeof renderBarcodeQuickTestList === "function") {
@@ -212,7 +224,7 @@ import { clampCostValue, copyTextReliable, escapeHtmlSafe, formatCommaNumber, fo
 
     export function toggleCounterCardExpand(partId) {
       if (!partId) return;
-      if (_selectedCartPartIds.size > 0) {
+      if (isCartSelectionMode()) {
         toggleCartItemSelection(partId);
         return;
       }
@@ -466,6 +478,7 @@ import { clampCostValue, copyTextReliable, escapeHtmlSafe, formatCommaNumber, fo
 
       if (store.cart.length === 0) {
         _selectedCartPartIds.clear();
+        _cartSelectionModeOn = false;
         container.innerHTML = `
           <div class="mp-part-card empty-state-box" style="text-align:center; padding:28px 16px;">
             <div style="display:flex; justify-content:center; margin-bottom:12px;">
@@ -492,7 +505,7 @@ import { clampCostValue, copyTextReliable, escapeHtmlSafe, formatCommaNumber, fo
       Array.from(_selectedCartPartIds).forEach(pid => {
         if (!validPartIds.has(pid)) _selectedCartPartIds.delete(pid);
       });
-      const inSelectMode = _selectedCartPartIds.size > 0;
+      const inSelectMode = isCartSelectionMode();
       const allSelected = inSelectMode && store.cart.every(c => _selectedCartPartIds.has(getCartEntryResolvedInfo(c).partId));
 
       const selectBarHtml = inSelectMode ? `
@@ -500,11 +513,16 @@ import { clampCostValue, copyTextReliable, escapeHtmlSafe, formatCommaNumber, fo
           <span class="mpc-cart-select-count">${_selectedCartPartIds.size}개 선택됨</span>
           <div class="mpc-cart-select-bar-actions">
             <button type="button" class="btn-mp-light mpc-cart-select-bar-btn" data-action="toggleSelectAllCartItems">${allSelected ? "전체 해제" : "전체 선택"}</button>
-            <button type="button" class="mpc-danger-solid-btn mpc-cart-select-bar-btn" data-action="deleteSelectedCartItems">선택 삭제</button>
+            <button type="button" class="mpc-danger-solid-btn mpc-cart-select-bar-btn" data-action="deleteSelectedCartItems" ${_selectedCartPartIds.size === 0 ? "disabled" : ""}>선택 삭제</button>
             <button type="button" class="btn-mp-light mpc-cart-select-bar-btn" data-action="cancelCartSelectionMode">취소</button>
           </div>
         </div>
-      ` : "";
+      ` : `
+        <div class="mpc-cart-list-head">
+          <span class="mpc-cart-list-hint">품목을 2초간 길게 누르거나 [선택]을 눌러 여러 개를 삭제할 수 있어요</span>
+          <button type="button" class="btn-mp-light mpc-cart-select-bar-btn" data-action="enterCartSelectionMode">선택</button>
+        </div>
+      `;
 
       const cardsHtml = store.cart.map((c, idx) => {
         const info = getCartEntryResolvedInfo(c);
