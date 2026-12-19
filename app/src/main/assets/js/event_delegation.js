@@ -501,7 +501,7 @@ import { filterWizardGlobalModels, filterWizardModels, finishPostAddCarSetup, go
 
       document.addEventListener("touchend", endPointerPress, { passive: true });
       // Android WebView는 길게 누르기 제스처(약 0.5초)를 인식하면 손가락을 떼지 않았어도 touchcancel을 보냅니다.
-      // 이때 롱프레스 타이머를 끊으면 2초 선택이 절대 발동하지 않으므로, 손가락이 거의 움직이지 않은 상태라면 타이머를 유지합니다.
+      // 이때 롱프레스 타이머를 끊으면 선택 모드가 절대 발동하지 않으므로, 손가락이 거의 움직이지 않은 상태라면 타이머를 유지합니다.
       // (실제 이동은 touchmove, 스크롤은 scroll 리스너, 다음 터치는 touchstart에서 각각 취소됩니다)
       document.addEventListener("touchcancel", () => {
         if (!cartLongPressTimer) {

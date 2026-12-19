@@ -3443,16 +3443,17 @@
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-/* 2초 롱프레스 진행 피드백: 누르는 동안 2초에 걸쳐 선택 색으로 서서히 차오름(1회성 전환) */
+/* 0.5초 롱프레스 진행 피드백: 누르는 동안 선택 색으로 차오름(1회성 전환)
+   .mp-part-card의 배경·테두리가 !important라서 여기도 !important가 있어야 실제로 보입니다. */
 .mpc-cart-dropdown-card.is-long-pressing {
-  border-color: var(--accent-primary);
-  background: var(--accent-primary-soft);
-  transition: border-color 1.8s ease-in, background-color 1.8s ease-in;
+  border-color: var(--accent-primary) !important;
+  background: var(--accent-primary-soft) !important;
+  transition: border-color 0.45s ease-out, background-color 0.45s ease-out;
 }
 
 .mpc-cart-dropdown-card.is-selected {
   border-color: var(--accent-primary) !important;
-  background: var(--accent-primary-soft);
+  background: var(--accent-primary-soft) !important;
 }
 
 .mpc-cart-card-head {

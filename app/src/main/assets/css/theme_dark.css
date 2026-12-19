@@ -861,12 +861,12 @@ html[data-theme="dark"] .mpc-cart-detail-box {
 }
 
 html[data-theme="dark"] .mpc-cart-dropdown-card.is-long-pressing {
-  background: rgba(30, 94, 255, 0.18);
-  border-color: #8AB0FF;
+  background: rgba(30, 94, 255, 0.18) !important;
+  border-color: #8AB0FF !important;
 }
 
 html[data-theme="dark"] .mpc-cart-dropdown-card.is-selected {
-  background: rgba(30, 94, 255, 0.18);
+  background: rgba(30, 94, 255, 0.18) !important;
   border-color: #8AB0FF !important;
 }
 

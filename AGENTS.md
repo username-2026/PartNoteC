@@ -10,7 +10,7 @@
 | 항목 | 값 |
 |---|---|
 | **앱 이름** | 파츠노트 (PartsNote · 패키지 `com.cosmo.partsnote`) |
-| **현재 버전** | `v3.1.17` (`versionCode = 3117`, `versionName = "3.1.17"`) |
+| **현재 버전** | `v3.1.18` (`versionCode = 3118`, `versionName = "3.1.18"`) |
 | **패키지명 (`applicationId`)** | `com.cosmo.partsnote` |
 | **아키텍처** | Android Native Kotlin (`WebView` + `WebViewAssetLoader` + `WorkManager`) + 모듈형 HTML/CSS/JS |
 | **Android SDK** | `compileSdk = 35`, `minSdk = 26`, `targetSdk = 35` |
@@ -127,6 +127,11 @@
 
 ## 4. 완료된 작업 이력 (Release History)
 
+- **`v3.1.18` (Build 3118)**
+  - **장바구니 롱프레스 0.5초 단축 & 누름·선택 표시가 실제로 보이도록 수정**:
+    - 원인: 실기기에서 3초 이상 누르면 선택 모드가 정상 진입함을 확인. 2초 임계값이 안드로이드 표준(약 0.5초)보다 4배 길었고, `.mp-part-card`의 배경·테두리 `!important`(라이트 `components.css`, 다크 `theme_dark.css`)가 `.is-long-pressing`·`.is-selected` 표시를 덮어 누르는 동안 아무 피드백이 없어 사용자가 2초 전에 손을 떼고 있었음.
+    - `tab_counter.js`: `CART_LONG_PRESS_MS` `2000` → `500`, 목록 안내 문구에서 "2초간" 제거.
+    - `tabs.css`, `theme_dark.css`: `.mpc-cart-dropdown-card.is-long-pressing` / `.is-selected` 배경·테두리에 `!important`를 부여해 라이트·다크 모두 실제 표시되도록 하고, 누름 전환을 `0.45s ease-out`으로 단축.
 - **`v3.1.17` (Build 3117)**
   - **장바구니 [선택] 버튼 다중 선택 삭제 진입 경로 추가**:
     - `tab_counter.js`, `event_delegation.js`, `tabs.css`: 장바구니 목록 상단에 안내 문구 + `[선택]` 버튼(`enterCartSelectionMode`)을 추가해 롱프레스 없이도 선택 모드 진입. `_cartSelectionModeOn` 플래그로 선택 0개 상태에서도 선택 모드를 유지하고(`isCartSelectionMode`), 선택 0개일 때 `[선택 삭제]` 비활성화, 취소·삭제·장바구니 비움 시 플래그 해제.

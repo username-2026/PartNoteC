@@ -29,6 +29,16 @@ export function getNoticeArchiveHtml() {
   return `
 <div class="mp-part-card" style="margin-bottom:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="mp-badge-blue">v3.1.17</span>
+            <span style="font-size:0.76rem; color:var(--mp-grey-500);">2026.12.19</span>
+          </div>
+          <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:6px;">장바구니 [선택] 버튼으로 여러 품목 한 번에 삭제</h3>
+          <p style="font-size:0.84rem; color:var(--mp-grey-700); line-height:1.55;">
+            • <strong>[선택] 버튼 추가</strong>: 대리점 장바구니 목록 위의 [선택]을 누르면 바로 선택 모드가 켜져요. 삭제할 품목을 눌러 체크한 뒤 [선택 삭제]를 누르면 돼요.
+          </p>
+        </div>
+<div class="mp-part-card" style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <span class="mp-badge-blue">v3.1.16</span>
             <span style="font-size:0.76rem; color:var(--mp-grey-500);">2026.12.18</span>
           </div>

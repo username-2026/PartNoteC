@@ -363,7 +363,7 @@ test("E2E 4) 장바구니 드롭다운 애니메이션·단가/수량 1행·하�
   }
 });
 
-test("E2E 7) 장바구니 2초 롱프레스 다중 선택 · 선택 삭제 및 다크모드 드로어 상단 색상 통일 검증", async () => {
+test("E2E 7) 장바구니 0.5초 롱프레스 다중 선택 · 누름/선택 표시 · 선택 삭제 및 다크모드 드로어 상단 색상 통일 검증", async () => {
   const multiCart = [
     { partId: "part-2630035505", partNo: "26300-35505", customName: "순정 오일필터", qty: 1, scannedQty: 0, manualPrice: 12500, memo: "", barcodeVerified: false, purchasedChecked: false },
     { partId: "part-97133L1000", partNo: "97133-L1000", customName: "에어컨 필터", qty: 1, scannedQty: 0, manualPrice: 18000, memo: "", barcodeVerified: false, purchasedChecked: false },
@@ -387,19 +387,46 @@ test("E2E 7) 장바구니 2초 롱프레스 다중 선택 · 선택 삭제 및 �
     await page.click('[data-tab="counter"]');
     await page.waitForTimeout(200);
 
-    const firstCardBox = await page.locator(".mpc-cart-dropdown-card").first().boundingBox();
+    const firstCard = page.locator(".mpc-cart-dropdown-card").first();
+    const idleBg = await firstCard.evaluate((el) => getComputedStyle(el).backgroundColor);
+    const firstCardBox = await firstCard.boundingBox();
+
+    // 0.5초 미만으로 짧게 누르면 선택 모드가 켜지지 않아야 합니다.
     await page.mouse.move(firstCardBox.x + 60, firstCardBox.y + 30);
     await page.mouse.down();
-    await page.waitForTimeout(2150);
+    await page.waitForTimeout(250);
+    await page.mouse.up();
+    await page.waitForTimeout(500);
+    assert.equal(await page.evaluate(() => Boolean(document.getElementById("cartSelectionActionBar"))), false);
+    // 짧은 탭이 카드를 펼쳤다면 원래대로 접어 둡니다.
+    const toggleBtn = page.locator(".mpc-cart-dropdown-card").first().locator(".mpc-cart-toggle-btn");
+    if ((await toggleBtn.getAttribute("aria-expanded")) === "true") {
+      await toggleBtn.click();
+      await page.waitForTimeout(500);
+    }
+
+    // 누르는 동안 카드 배경이 실제로 바뀌어야 합니다(.mp-part-card !important에 가려지지 않음).
+    const pressBox = await page.locator(".mpc-cart-dropdown-card").first().boundingBox();
+    await page.mouse.move(pressBox.x + 60, pressBox.y + 30);
+    await page.mouse.down();
+    await page.waitForTimeout(350);
+    const pressingBg = await page.locator(".mpc-cart-dropdown-card").first().evaluate((el) => getComputedStyle(el).backgroundColor);
+    assert.notEqual(pressingBg, idleBg);
+    await page.waitForTimeout(300);
     await page.mouse.up();
     await page.waitForTimeout(100);
 
-    const afterLongPress = await page.evaluate(() => ({
-      selectBarVisible: Boolean(document.getElementById("cartSelectionActionBar")),
-      selectedCount: document.querySelectorAll(".mpc-cart-dropdown-card.is-selected").length
-    }));
+    const afterLongPress = await page.evaluate(() => {
+      const selected = document.querySelector(".mpc-cart-dropdown-card.is-selected");
+      return {
+        selectBarVisible: Boolean(document.getElementById("cartSelectionActionBar")),
+        selectedCount: document.querySelectorAll(".mpc-cart-dropdown-card.is-selected").length,
+        selectedBg: selected ? getComputedStyle(selected).backgroundColor : ""
+      };
+    });
     assert.equal(afterLongPress.selectBarVisible, true);
     assert.equal(afterLongPress.selectedCount, 1);
+    assert.equal(afterLongPress.selectedBg, "rgba(30, 94, 255, 0.18)");
 
     await page.locator('.mpc-cart-dropdown-card[data-cart-part-id="part-28113L1000"] .mpc-cart-head-summary').click();
     const afterSecondSelect = await page.evaluate(() => ({

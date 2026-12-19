@@ -139,7 +139,7 @@ import { clampCostValue, copyTextReliable, escapeHtmlSafe, formatCommaNumber, fo
       updateAllViews();
     }
 
-    export const CART_LONG_PRESS_MS = 2000;
+    export const CART_LONG_PRESS_MS = 500;
     const _expandedCounterPartIds = new Set();
     const _selectedCartPartIds = new Set();
     // [선택] 버튼으로 진입한 경우 선택 항목이 0개여도 선택 모드를 유지합니다.
@@ -519,7 +519,7 @@ import { clampCostValue, copyTextReliable, escapeHtmlSafe, formatCommaNumber, fo
         </div>
       ` : `
         <div class="mpc-cart-list-head">
-          <span class="mpc-cart-list-hint">품목을 2초간 길게 누르거나 [선택]을 눌러 여러 개를 삭제할 수 있어요</span>
+          <span class="mpc-cart-list-hint">품목을 길게 누르거나 [선택]을 눌러 여러 개를 삭제할 수 있어요</span>
           <button type="button" class="btn-mp-light mpc-cart-select-bar-btn" data-action="enterCartSelectionMode">선택</button>
         </div>
       `;
