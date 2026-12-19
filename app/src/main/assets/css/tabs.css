@@ -2136,6 +2136,7 @@
   font-weight: 800;
   color: var(--mp-grey-500);
   margin-bottom: 3px;
+  word-break: keep-all; /* 큰 글씨에서 "세차·외 / 장"처럼 단어 중간에서 끊기지 않게 */
 }
 
 .mpc-exp-dot {
@@ -2741,6 +2742,54 @@
 .maint-acc-title-text {
   word-break: keep-all;
   text-wrap: balance;
+}
+
+/* 정비 그룹 카드 머리: 1줄 아이콘·제목·화살표 / 2줄 관리 수·상태 / 3줄 미리보기(전체 폭).
+   상태 표시가 머리 전체 높이만큼 오른쪽 폭을 차지해 제목·미리보기가 일찍 줄바꿈되던 배치를 정리 */
+.maint-acc-head-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.maint-acc-head-top .maint-acc-title-text {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--mp-grey-900);
+}
+
+.maint-acc-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 8px;
+}
+
+.maint-acc-head-meta {
+  font-size: var(--text-footnote);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.maint-acc-head-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.maint-acc-head-desc {
+  margin-top: 6px;
+  font-size: var(--text-footnote);
+  line-height: 1.4;
+  color: var(--mp-grey-500);
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .maint-subitems-wrap {

@@ -29,6 +29,19 @@ export function getNoticeArchiveHtml() {
   return `
 <div class="mp-part-card" style="margin-bottom:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="mp-badge-blue">v3.1.22</span>
+            <span style="font-size:var(--text-footnote); color:var(--mp-grey-500);">2026.12.19</span>
+          </div>
+          <h3 style="font-size:var(--text-body); font-weight:700; margin-bottom:6px;">정비 항목 이름이 잘리지 않고, 앱 사용법을 새로 정리했어요</h3>
+          <p style="font-size:var(--text-footnote); color:var(--mp-grey-700); line-height:1.55;">
+            • <strong>정비 항목 이름</strong>: 정비 그룹을 펼쳤을 때 '…'으로 잘리던 긴 항목 이름이 끝까지 보여요. 화면 폭이 좁으면 [기록필요]·[숨김] 버튼이 이름 아래 오른쪽으로 내려가 이름을 한 줄로 읽을 수 있어요.<br/>
+            • <strong>정비세트 버튼 정리</strong>: [불러오기] · [+ 새 세트] · [모두 펼치기]를 제목 아래 한 줄에 나란히 놓아, [모두 펼치기]만 따로 떨어져 생기던 빈 공간을 없앴어요.<br/>
+            • <strong>앱 사용법 최신화</strong>: 세트 공유, 장바구니 선택 삭제, 바코드 결과별 진동, 차계부 기록 수정, 매우 크게 글자 크기 등 지금 기능에 맞게 사용법을 다시 썼어요.<br/>
+            • <strong>알림 안내 바로잡기</strong>: 소모품 알림 기준이 실제로는 소모율 90%인데 설정과 안내 문구에 80%로 적혀 있던 것을 고쳤어요.
+          </p>
+        </div>
+<div class="mp-part-card" style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <span class="mp-badge-blue">v3.1.21</span>
             <span style="font-size:var(--text-footnote); color:var(--mp-grey-500);">2026.12.19</span>
           </div>

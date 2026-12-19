@@ -10,7 +10,7 @@
 | 항목 | 값 |
 |---|---|
 | **앱 이름** | 파츠노트 (PartsNote · 패키지 `com.cosmo.partsnote`) |
-| **현재 버전** | `v3.1.22` (`versionCode = 3122`, `versionName = "3.1.22"`) |
+| **현재 버전** | `v3.1.23` (`versionCode = 3123`, `versionName = "3.1.23"`) |
 | **패키지명 (`applicationId`)** | `com.cosmo.partsnote` |
 | **아키텍처** | Android Native Kotlin (`WebView` + `WebViewAssetLoader` + `WorkManager`) + 모듈형 HTML/CSS/JS |
 | **Android SDK** | `compileSdk = 35`, `minSdk = 26`, `targetSdk = 35` |
@@ -127,6 +127,11 @@
 
 ## 4. 완료된 작업 이력 (Release History)
 
+- **`v3.1.23` (Build 3123)**
+  - **정비 그룹 카드 제목 3줄 구성 · 차량 유지비 타일 이름 단어 단위 줄바꿈**:
+    - 원인: 그룹 카드 머리가 [아이콘·제목·관리 x/y + 미리보기] 왼쪽 칸과 [상태 알약·화살표] 오른쪽 칸 2열이라, 오른쪽 칸이 머리 전체 높이에서 폭을 차지해 제목과 미리보기(들어 있는 항목 이름)가 일찍 줄바꿈됨(360px 기본 글씨 미리보기 폭 약 180px · 3~4줄, 매우 크게 최대 6줄, 머리 높이 최대 226px).
+    - `maint_tab.js`, `tabs.css`: 주기 그룹 · 기타 정비(`GRP_NON_PERIODIC`) · 숨긴 항목(`GRP_HIDDEN_BOTTOM`) 머리 3종을 `.maint-acc-head-top`(아이콘 · 제목 `flex: 1` · 화살표) → `.maint-acc-head-row`(왼쪽 `.maint-acc-head-meta` 관리 x/y · 항목 n종 · 숨긴 항목, 오른쪽 `.maint-acc-head-status` 상태 알약, `flex-wrap`) → `.maint-acc-head-desc`(카드 전체 폭 미리보기, `keep-all`) → 진행 막대 순서로 바꾸고 인라인 스타일을 클래스로 옮김. 360px 기본 글씨 미리보기 폭 180 → 294px · 1~3줄, 매우 크게 최대 6줄 → 3줄 이하, 머리 높이 최대 226 → 171px.
+    - 차량 유지비 타일(`tabs.css` `.mpc-exp-tile-lbl`): `word-break: keep-all`을 더해 360px 매우 크게에서 "세차·외 / 장", "부품 구 / 매"처럼 단어 중간에서 끊기던 이름을 "세차· / 외장", "부품 / 구매"로 줄바꿈.
 - **`v3.1.22` (Build 3122)**
   - **정비 항목 이름 말줄임 제거 · 정비세트 헤더 버튼 한 줄 정리 · 앱 사용법/알림 안내 최신화**:
     - 정비 항목 이름(`tabs.css`, `maint_tab.js`): `.maint-item-name`의 `white-space: nowrap` + `text-overflow: ellipsis`를 없애고 `word-break: keep-all` 줄바꿈으로 전환(390px 기본 글씨 9개, 360px 매우 크게 24개 잘림 → 0개). 기록 전·기타·숨김 줄을 `.maint-subitem-line`(flex-wrap) · `.maint-subitem-main`(`flex: 1 1 220px`) · `.maint-subitem-actions`로 바꿔, 이름 칸이 220px보다 좁으면 버튼이 이름 아래 오른쪽으로 내려가게 함(기록된 항목의 버튼 줄과 같은 배치). 보조 줄(`.maint-item-sub`)도 단어 중간에서 끊기지 않게 함.

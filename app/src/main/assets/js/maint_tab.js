@@ -667,24 +667,18 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
       return `
         <div class="maint-acc-card tone-${spineTone} ${isExpanded ? 'expanded' : ''}" id="maintAcc_${escapeHtmlSafe(group.groupKey)}">
           <div class="maint-acc-header" data-action="toggleMaintGroupAccordion" data-group="${escapeHtmlSafe(group.groupKey)}">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-              <div style="min-width:0; flex:1;">
-                <div style="font-size:var(--text-body); font-weight:700; color:var(--mp-grey-900); display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                  ${renderMaintIconBadge(group.groupKey, "sm", false)}
-                  <span class="maint-acc-title-text">${escapeHtmlSafe(group.title)}</span>
-                  <span style="font-size:var(--text-footnote); font-weight:500; color:var(--text-muted);">관리 ${recordedCount}/${evals.length}</span>
-                </div>
-                <div style="font-size:var(--text-footnote); color:var(--mp-grey-500); margin-top:3px; line-height:1.35;">
-                  ${escapeHtmlSafe(previewNames)}
-                </div>
-              </div>
-              <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
-                ${headerStatusHtml}
-                <span class="maint-acc-chevron">
-                  ${svgSpriteIcon("chev-down", 15, 2.5)}
-                </span>
-              </div>
+            <div class="maint-acc-head-top">
+              ${renderMaintIconBadge(group.groupKey, "sm", false)}
+              <span class="maint-acc-title-text">${escapeHtmlSafe(group.title)}</span>
+              <span class="maint-acc-chevron">
+                ${svgSpriteIcon("chev-down", 15, 2.5)}
+              </span>
             </div>
+            <div class="maint-acc-head-row">
+              <span class="maint-acc-head-meta">관리 ${recordedCount}/${evals.length}</span>
+              <span class="maint-acc-head-status">${headerStatusHtml}</span>
+            </div>
+            <div class="maint-acc-head-desc">${escapeHtmlSafe(previewNames)}</div>
             ${headerBarHtml}
           </div>
           <div class="maint-acc-collapse">
@@ -703,23 +697,18 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
       return `
         <div class="maint-acc-card tone-empty ${otherExp ? 'expanded' : ''}" id="maintAcc_GRP_NON_PERIODIC">
           <div class="maint-acc-header" data-action="toggleMaintGroupAccordion" data-group="GRP_NON_PERIODIC">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <div style="min-width:0; flex:1;">
-                <div style="font-size:var(--text-body); font-weight:700; color:var(--mp-grey-900); display:flex; align-items:center; gap:6px;">
-                  ${renderMaintIconBadge("GRP_NON_PERIODIC", "sm", false)}
-                  <span class="maint-acc-title-text">교체 주기가 없는 항목 · 기타 정비</span>
-                </div>
-                <div style="font-size:var(--text-footnote); color:var(--mp-grey-500); margin-top:3px;">
-                  세차 · 광택/코팅 · 타이어 펑크 · 보증/외장/사고/일반수리
-                </div>
-              </div>
-              <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                <span class="maint-count-pill">총 ${totalOtherCount}회</span>
-                <span class="maint-acc-chevron">
-                  ${svgSpriteIcon("chev-down", 15, 2.5)}
-                </span>
-              </div>
+            <div class="maint-acc-head-top">
+              ${renderMaintIconBadge("GRP_NON_PERIODIC", "sm", false)}
+              <span class="maint-acc-title-text">교체 주기가 없는 항목 · 기타 정비</span>
+              <span class="maint-acc-chevron">
+                ${svgSpriteIcon("chev-down", 15, 2.5)}
+              </span>
             </div>
+            <div class="maint-acc-head-row">
+              <span class="maint-acc-head-meta">항목 ${MAINT_NON_PERIODIC_ITEMS.length}종</span>
+              <span class="maint-acc-head-status"><span class="maint-count-pill">총 ${totalOtherCount}회</span></span>
+            </div>
+            <div class="maint-acc-head-desc">세차 · 광택/코팅 · 타이어 펑크 · 보증/외장/사고/일반수리</div>
           </div>
           <div class="maint-acc-collapse">
             <div class="maint-acc-inner">
@@ -782,23 +771,18 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
       return `
         <div class="maint-acc-card tone-empty ${hiddenExp ? 'expanded' : ''}" id="maintAcc_GRP_HIDDEN_BOTTOM">
           <div class="maint-acc-header" data-action="toggleMaintGroupAccordion" data-group="GRP_HIDDEN_BOTTOM">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <div style="min-width:0; flex:1;">
-                <div style="font-size:var(--text-body); font-weight:700; color:var(--mp-grey-900); display:flex; align-items:center; gap:6px;">
-                  ${renderMaintIconBadge("GRP_NON_PERIODIC", "sm", false)}
-                  <span class="maint-acc-title-text">숨겨진 정비 항목</span>
-                </div>
-                <div style="font-size:var(--text-footnote); color:var(--mp-grey-500); margin-top:3px;">
-                  숨겨둔 소모품을 펼쳐서 언제든 다시 표시할 수 있어요
-                </div>
-              </div>
-              <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                <span class="maint-count-pill">${hiddenItems.length}건</span>
-                <span class="maint-acc-chevron">
-                  ${svgSpriteIcon("chev-down", 15, 2.5)}
-                </span>
-              </div>
+            <div class="maint-acc-head-top">
+              ${renderMaintIconBadge("GRP_NON_PERIODIC", "sm", false)}
+              <span class="maint-acc-title-text">숨겨진 정비 항목</span>
+              <span class="maint-acc-chevron">
+                ${svgSpriteIcon("chev-down", 15, 2.5)}
+              </span>
             </div>
+            <div class="maint-acc-head-row">
+              <span class="maint-acc-head-meta">숨긴 항목</span>
+              <span class="maint-acc-head-status"><span class="maint-count-pill">${hiddenItems.length}건</span></span>
+            </div>
+            <div class="maint-acc-head-desc">숨겨둔 소모품을 펼쳐서 언제든 다시 표시할 수 있어요</div>
           </div>
           <div class="maint-acc-collapse">
             <div class="maint-acc-inner">
