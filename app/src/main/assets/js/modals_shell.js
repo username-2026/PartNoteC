@@ -565,7 +565,7 @@ export function mountAppModalsShell() {
         </div>
         <div style="padding:12px 13px; border-radius:14px; background:var(--mpc-tile-bg, #F4F7FB); border:1px solid var(--mpc-border, rgba(15,23,42,0.08)); margin-bottom:16px;">
           <div style="font-size:var(--text-footnote); font-weight:800; color:var(--mp-grey-900); margin-bottom:4px; display:flex; align-items:center; gap:5px;">${mpcIcon("bell", 14, "color:var(--mpc-cobalt-600);")}<span>정비 필요항목 · 주간 주행거리 알림</span></div>
-          <div style="font-size:var(--text-footnote); color:var(--mp-grey-500); line-height:1.45;">알림을 허용하시면 소모품 교체 임박(80%↑) 시기와 주간 주행거리 입력 시점을 푸시 알림으로 알려드려요.</div>
+          <div style="font-size:var(--text-footnote); color:var(--mp-grey-500); line-height:1.45;">알림을 허용하시면 소모품 교체 임박(소모율 90%) 시기와 주간 주행거리 입력 시점을 푸시 알림으로 알려드려요.</div>
         </div>
         <div style="display:flex; flex-direction:column; gap:8px;">
           <button type="button" class="mpc-cta-btn" style="margin-top:0;" data-action="finishPostAddCarSetup" data-allow="1">알림 허용하고 시작하기</button>

@@ -10,7 +10,7 @@
 | 항목 | 값 |
 |---|---|
 | **앱 이름** | 파츠노트 (PartsNote · 패키지 `com.cosmo.partsnote`) |
-| **현재 버전** | `v3.1.21` (`versionCode = 3121`, `versionName = "3.1.21"`) |
+| **현재 버전** | `v3.1.22` (`versionCode = 3122`, `versionName = "3.1.22"`) |
 | **패키지명 (`applicationId`)** | `com.cosmo.partsnote` |
 | **아키텍처** | Android Native Kotlin (`WebView` + `WebViewAssetLoader` + `WorkManager`) + 모듈형 HTML/CSS/JS |
 | **Android SDK** | `compileSdk = 35`, `minSdk = 26`, `targetSdk = 35` |
@@ -127,6 +127,12 @@
 
 ## 4. 완료된 작업 이력 (Release History)
 
+- **`v3.1.22` (Build 3122)**
+  - **정비 항목 이름 말줄임 제거 · 정비세트 헤더 버튼 한 줄 정리 · 앱 사용법/알림 안내 최신화**:
+    - 정비 항목 이름(`tabs.css`, `maint_tab.js`): `.maint-item-name`의 `white-space: nowrap` + `text-overflow: ellipsis`를 없애고 `word-break: keep-all` 줄바꿈으로 전환(390px 기본 글씨 9개, 360px 매우 크게 24개 잘림 → 0개). 기록 전·기타·숨김 줄을 `.maint-subitem-line`(flex-wrap) · `.maint-subitem-main`(`flex: 1 1 220px`) · `.maint-subitem-actions`로 바꿔, 이름 칸이 220px보다 좁으면 버튼이 이름 아래 오른쪽으로 내려가게 함(기록된 항목의 버튼 줄과 같은 배치). 보조 줄(`.maint-item-sub`)도 단어 중간에서 끊기지 않게 함.
+    - 정비세트 헤더(`tab_sets.js`, `components.css`): v3.1.20의 별도 줄(`.set-sec-tools`)을 없애고 `.set-sec-actions` 한 묶음에 [불러오기] · [+ 새 세트] · [모두 펼치기 ⌄](세트 2개 이상) 순서로 배치. 제목과 한 줄에 안 들어가면 묶음째 제목 아래 오른쪽으로 내려가고(360·412px 기본 글씨는 한 줄), 360px 매우 크게처럼 그 줄에도 안 들어갈 때만 묶음 안에서 줄바꿈. 버튼 높이는 `align-items: stretch`로 통일.
+    - 앱 사용법(`data_static_docs.js` `getAppTipsHtml`): 4단계 차량 등록·차종 검색, 세트 [모두 펼치기]·검색·JSON 공유/불러오기, 장바구니 0.5초 길게 누르기·[선택] 삭제, 바코드 결과별 소리·진동, 정비 [오늘 완료]·[주기·수정]·[숨김], 타임라인 → 달력 이동, 차계부 [상세보기] 수정, 글자 크기 4단계, 90% 알림·야간 회피·딥링크로 현행화.
+    - 알림 안내(`index.html` 설정, `modals_shell.js` 차량 등록 후 안내): 실제 기준(`MAINT_ALERT_THRESHOLD_PCT = 90`)과 달리 "80%"로 적혀 있던 문구를 90%로 수정.
 - **`v3.1.21` (Build 3121)**
   - **바코드 검수 결과 · 차량 등록 단계 · 라이트↔다크 전환 애니메이션 추가 & 정비 그룹 펼침 첫 항목 여백 수정**:
     - 바코드 검수 결과(`scanner.js`, `core_store.js`, `components.css`, `tokens.css`, `modals_shell.js`): 결과 상자를 스캔마다 새로 그려 0.3초 1회 강조(일치 `scanResultPop` 살짝 튀어나옴 · 구형 품번/목록 불일치 `scanResultShake` 좌우 흔들림 + `::after` 테두리 빛남, `transform`·`opacity`만 사용). `playBeepSound()`를 `playScanFeedback(kind)`로 바꿔 결과별 소리·진동을 구분(일치 높은 음 1번 + 40ms · 구형 품번 중간 음 2번 + `[40,80,40]` · 목록 불일치 낮은 음 길게 + 220ms, 기존에는 불일치 시 무음·무진동). `#barcodeMismatchAlertBox`에 `role="status"` `aria-live="polite"`를 추가해 TalkBack이 결과를 읽도록 함.

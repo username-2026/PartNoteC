@@ -1423,13 +1423,46 @@
   flex-shrink: 0;
 }
 
+/* 정비 항목 이름은 '…'으로 자르지 않고 단어 단위로 줄바꿈해 끝까지 보여 줍니다 */
 .maint-item-name {
   font-size: var(--text-subhead);
   font-weight: 800;
   color: var(--mp-grey-900);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.3;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 기록 전·기타·숨김 정비 줄: 이름 칸이 220px보다 좁아지면 버튼을 이름 아래 오른쪽으로 내립니다
+   (기록된 항목의 [오늘 완료 · 주기·수정 · 숨김] 줄과 같은 배치) */
+.maint-subitem-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.maint-subitem-main {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.maint-subitem-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* 이름 아래 보조 줄("24개월 · 40,000km마다", "최근 …"): "km마 / 다"처럼 단어 중간에서 끊기지 않게 */
+.maint-item-sub {
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .maint-row-right {

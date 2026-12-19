@@ -66,17 +66,15 @@ import { clampCostValue, createUniqueId, escapeHtmlSafe, formatPartNoDisplay, fo
             <span style="font-size:var(--text-body); font-weight:900; color:var(--mp-grey-900); white-space:nowrap;">내 정비 세트</span>
             <span class="bento-chip">${filteredSets.length}개</span>
           </div>
-          <div style="display:flex; align-items:stretch; justify-content:flex-end; flex-wrap:wrap; gap:8px; min-width:0; margin-left:auto;">
+          <div class="set-sec-actions">
             <button type="button" class="btn-mp-light" style="min-height:34px; padding:6px 12px; font-size:var(--text-footnote); font-weight:800; border-radius:var(--radius-pill);" data-action="triggerImportMaintSetShareJson" aria-label="공유받은 정비 세트 파일 불러오기">불러오기</button>
             <button type="button" class="btn-mp-soft-blue" style="min-height:34px; padding:6px 12px; font-size:var(--text-footnote); font-weight:800; border-radius:var(--radius-pill);" data-action="openCreateMaintSetModal">+ 새 세트</button>
-          </div>
-          ${!kw && filteredSets.length >= 2 ? `
-          <div class="set-sec-tools">
+            ${!kw && filteredSets.length >= 2 ? `
             <button type="button" class="set-expand-all-btn${allOpen ? " is-open" : ""}" data-action="toggleAllMaintSetsAccordion" aria-expanded="${allOpen ? "true" : "false"}">
               <span>${allOpen ? "모두 접기" : "모두 펼치기"}</span>
               <span class="set-expand-all-chev">${svgSpriteIcon("chev-down", 14)}</span>
-            </button>
-          </div>` : ""}
+            </button>` : ""}
+          </div>
         `;
       }
 

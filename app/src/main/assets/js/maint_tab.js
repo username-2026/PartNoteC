@@ -619,15 +619,15 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
         if (!ev.recorded) {
           return `
             <div class="maint-subitem-row" style="cursor:pointer;" data-action="openMaintDetailScreen" data-key="${escapeHtmlSafe(ev.def.key)}" data-np="0">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
+              <div class="maint-subitem-line">
+                <div class="maint-subitem-main">
                   ${renderMaintIconBadge(ev.def.key, "sm", false)}
                   <div style="min-width:0;">
                     <div class="maint-item-name" style="font-size:var(--text-subhead);">${escapeHtmlSafe(ev.def.name)}</div>
-                    <div style="font-size:var(--text-footnote); color:var(--text-muted); margin-top:1px;">${ev.def.defaultMonths}개월 · ${ev.def.defaultKm.toLocaleString()}km마다</div>
+                    <div class="maint-item-sub" style="font-size:var(--text-footnote); color:var(--text-muted); margin-top:1px;">${ev.def.defaultMonths}개월 · ${ev.def.defaultKm.toLocaleString()}km마다</div>
                   </div>
                 </div>
-                <div style="display:flex; gap:8px; flex-shrink:0;">
+                <div class="maint-subitem-actions">
                   <button type="button" class="maint-need-record-btn" data-action="openMaintEditModal" data-key="${escapeHtmlSafe(ev.def.key)}">기록필요</button>
                   <button type="button" class="btn-mp-light" style="padding:6px 9px; min-height:36px; font-size:var(--text-footnote); color:var(--text-muted);" data-action="toggleHideMaintItem" data-key="${escapeHtmlSafe(ev.def.key)}">숨김</button>
                 </div>
@@ -729,17 +729,17 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
                   const lastLog = logs[0];
                   return `
                     <div class="maint-subitem-row" style="cursor:pointer;" data-action="openMaintDetailScreen" data-key="${escapeHtmlSafe(np.key)}" data-np="1">
-                      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                        <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
+                      <div class="maint-subitem-line">
+                        <div class="maint-subitem-main">
                           ${renderMaintIconBadge(np.key, "sm", false)}
                           <div style="min-width:0;">
                             <div class="maint-item-name" style="font-size:var(--text-subhead);">${escapeHtmlSafe(np.name)}</div>
-                            <div style="font-size:var(--text-footnote); color:var(--text-muted); margin-top:1px;">
+                            <div class="maint-item-sub" style="font-size:var(--text-footnote); color:var(--text-muted); margin-top:1px;">
                               ${lastLog ? `최근 ${escapeHtmlSafe(lastLog.date)} (${Number(lastLog.km || 0).toLocaleString()}km)` : "아직 기록 없음"}
                             </div>
                           </div>
                         </div>
-                        <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                        <div class="maint-subitem-actions">
                           <span class="maint-count-pill">${logs.length}회</span>
                           <button type="button" class="btn-mp-blue" style="padding:7px 11px; min-height:36px; font-size:var(--text-footnote);" data-action="openMaintLogAddModal" data-key="${escapeHtmlSafe(np.key)}" data-np="1">+ 기록</button>
                         </div>
@@ -805,12 +805,14 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
               <div class="maint-subitems-wrap">
                 ${hiddenItems.map(def => `
                   <div class="maint-subitem-row">
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                      <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
+                    <div class="maint-subitem-line">
+                      <div class="maint-subitem-main">
                         ${renderMaintIconBadge(def.key, "sm", false)}
                         <span class="maint-item-name" style="font-size:var(--text-footnote);">${escapeHtmlSafe(def.name)}</span>
                       </div>
-                      <button type="button" class="maint-need-record-btn" data-action="toggleHideMaintItem" data-key="${escapeHtmlSafe(def.key)}">다시 표시</button>
+                      <div class="maint-subitem-actions">
+                        <button type="button" class="maint-need-record-btn" data-action="toggleHideMaintItem" data-key="${escapeHtmlSafe(def.key)}">다시 표시</button>
+                      </div>
                     </div>
                   </div>
                 `).join("")}

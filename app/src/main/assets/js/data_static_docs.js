@@ -29,6 +29,19 @@ export function getNoticeArchiveHtml() {
   return `
 <div class="mp-part-card" style="margin-bottom:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="mp-badge-blue">v3.1.21</span>
+            <span style="font-size:var(--text-footnote); color:var(--mp-grey-500);">2026.12.19</span>
+          </div>
+          <h3 style="font-size:var(--text-body); font-weight:700; margin-bottom:6px;">검수 결과와 화면 전환이 더 잘 보이게 움직임을 더했어요</h3>
+          <p style="font-size:var(--text-footnote); color:var(--mp-grey-700); line-height:1.55;">
+            • <strong>바코드 검수 결과</strong>: 스캔할 때마다 결과 상자가 0.3초 동안 강조돼요. 품번이 맞으면 살짝 튀어나오고, 구형 품번이거나 목록에 없는 품번이면 좌우로 흔들려요. 소리와 진동도 결과마다 달라서 화면을 보지 않아도 알 수 있어요(일치: 짧게 1번 · 구형 품번: 짧게 2번 · 목록에 없음: 길게 1번).<br/>
+            • <strong>차량 등록 단계</strong>: 다음 단계는 오른쪽에서, 이전 단계는 왼쪽에서 밀려 들어와 지금 어느 방향으로 가는지 알 수 있어요.<br/>
+            • <strong>라이트·다크 전환</strong>: 화면이 한 번에 확 바뀌지 않고 부드럽게 겹치며 바뀌어요.<br/>
+            • <strong>정비 목록 여백</strong>: 정비 그룹을 펼쳤을 때 맨 위 항목이 위쪽 구분선에 바로 붙던 문제를 고쳐 여유 공간을 뒀어요.
+          </p>
+        </div>
+<div class="mp-part-card" style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <span class="mp-badge-blue">v3.1.20</span>
             <span style="font-size:var(--text-footnote); color:var(--mp-grey-500);">2026.12.19</span>
           </div>
@@ -667,10 +680,11 @@ export function getAppTipsHtml() {
   return `
 <div class="mp-part-card" style="margin-bottom:12px;">
           <span class="mp-badge-blue">STEP 1 · 내 차량 등록 & 주행거리·알림 시작</span>
-          <h3 style="font-size:var(--text-body); font-weight:800; margin:8px 0 5px;">브랜드 → 차종 → 연식 선택 후 주행거리까지 한 번에</h3>
+          <h3 style="font-size:var(--text-body); font-weight:800; margin:8px 0 5px;">브랜드 → 차종 → 연식 → 정보, 4단계로 등록</h3>
           <p style="font-size:var(--text-footnote); color:var(--mp-grey-700); line-height:1.58;">
-            • 홈 화면 상단의 <strong>[내차관리 목록 열기 ›]</strong> 또는 <strong>[+ 내 차량 등록하기]</strong>에서 현대·기아·제네시스 차종과 연식을 고르면 차종에 맞는 기본 연료 타입이 자동으로 연결돼요.<br/>
-            • 차량 등록 직후 뜨는 안내 창에서 <strong>현재 주행거리(km)</strong>와 <strong>정비 알림 허용</strong>을 바로 설정할 수 있으며, 17자리 차대번호(VIN)와 차량별 제원값은 홈 화면에서 언제든 직접 입력·수정할 수 있어요.
+            • 홈 화면의 <strong>[+ 내 차량 등록하기]</strong>나 상단 <strong>[내차관리 ›]</strong>에서 차량을 등록해요. 차종명을 검색창에 바로 입력하거나 현대·기아·제네시스 브랜드를 골라 차종과 연식을 선택하면, 차종에 맞는 연료 타입이 자동으로 연결돼요.<br/>
+            • 단계는 다음은 오른쪽에서, 이전은 왼쪽에서 넘어와요. 위쪽 단계 표시를 누르거나 <strong>[← 브랜드 변경]</strong> 같은 버튼으로 언제든 앞 단계로 돌아갈 수 있어요.<br/>
+            • 마지막 단계의 17자리 차대번호(VIN)는 지금 모르시면 비워 두셔도 돼요. 등록 직후 안내 창에서 <strong>현재 주행거리(km)</strong>와 <strong>정비 알림 허용</strong>을 설정하고, 차대번호와 제원은 홈 화면에서 언제든 입력·수정할 수 있어요.
           </p>
         </div>
 
@@ -687,28 +701,32 @@ export function getAppTipsHtml() {
         </div>
 
         <div class="mp-part-card" style="margin-bottom:12px;">
-          <span class="mp-badge-blue">STEP 3 · 나만의 정비 세트 묶음 관리</span>
-          <h3 style="font-size:var(--text-body); font-weight:800; margin:8px 0 5px;">자주 교환하는 부품을 작업별 세트로 재사용</h3>
+          <span class="mp-badge-blue">STEP 3 · 나만의 정비 세트 만들기 · 공유</span>
+          <h3 style="font-size:var(--text-body); font-weight:800; margin:8px 0 5px;">자주 함께 주문하는 부품을 세트로 묶어 다시 쓰기</h3>
           <p style="font-size:var(--text-footnote); color:var(--mp-grey-700); line-height:1.58;">
-            엔진오일 교환 세트(오일필터·에어크리너·드레인와셔)나 외부벨트 세트처럼 함께 주문하는 부품을 <strong>[정비세트]</strong> 탭에 묶어 저장해 두세요. 펼침/접기 아코디언 카드로 깔끔하게 확인하고 버튼 한 번으로 <strong>[대리점]</strong> 제시 목록에 바로 담을 수 있어요.
+            • 엔진오일 교환(오일필터·에어크리너·드레인와셔)처럼 함께 주문하는 부품을 <strong>[정비세트]</strong> 탭의 <strong>[+ 새 세트]</strong>로 묶어 두고, 세트의 <strong>[담기]</strong> 한 번으로 <strong>[대리점]</strong> 제시 목록에 바로 담을 수 있어요.<br/>
+            • 세트가 2개 이상이면 <strong>[모두 펼치기 / 모두 접기]</strong>로 한 번에 열고 닫을 수 있어요. 위쪽 검색창에 세트명·품번·부품명을 입력하면 해당 세트만 바로 걸러져요.<br/>
+            • <strong>세트 공유</strong>: 펼친 세트 아래의 <strong>[공유]</strong>로 세트를 JSON 파일로 내보내 다른 분께 보낼 수 있고, 받은 파일은 <strong>[불러오기]</strong>로 내 차량에 추가할 수 있어요. 이름이 같은 세트가 있으면 '(2)'가 붙어 따로 저장돼요.
           </p>
         </div>
 
         <div class="mp-part-card" style="margin-bottom:12px;">
-          <span class="mp-badge-green">STEP 4 · 대리점 제시 · 공유 · 오프라인 바코드 검수</span>
+          <span class="mp-badge-green">STEP 4 · 대리점 제시 · 장바구니 · 오프라인 바코드 검수</span>
           <h3 style="font-size:var(--text-body); font-weight:800; margin:8px 0 5px;">카운터 주문부터 포장지 바코드 대조까지 한 번에</h3>
           <p style="font-size:var(--text-footnote); color:var(--mp-grey-700); line-height:1.58;">
-            • <strong>[대리점]</strong> 탭에서 차대번호 패스 제시, 수량·단가 계산, 공유·전체복사, 전화 중 브리핑, 정비사 전달 요약을 바로 사용할 수 있어요.<br/>
-            • 부품 수령 시 <strong>[바코드 스캔 검수]</strong>로 포장지 라벨을 스캔하면 인터넷이 없는 지하·창고에서도 주문한 품번·수량과 일치하는지 즉시 대조할 수 있어요.
+            • <strong>[대리점]</strong> 탭에서 차대번호 패스 제시, 수량·단가 계산, 공유·전체 복사, 전화 중 브리핑, 정비사 전달 요약을 바로 사용할 수 있어요.<br/>
+            • <strong>여러 품목 한 번에 지우기</strong>: 장바구니 품목을 <strong>0.5초 길게 누르거나</strong> 목록 위의 <strong>[선택]</strong>을 누른 뒤, 지울 품목을 골라 <strong>[선택 삭제]</strong>를 누르세요.<br/>
+            • <strong>바코드 검수</strong>: 부품을 받을 때 <strong>[바코드 스캔 검수]</strong>로 포장지 라벨을 찍으면 인터넷이 없는 지하·창고에서도 주문한 품번·수량과 맞는지 바로 대조돼요. 결과마다 소리와 진동이 달라 화면을 보지 않아도 알 수 있어요(일치: 짧게 1번 · 구형 품번: 짧게 2번 · 목록에 없음: 길게 1번).
           </p>
         </div>
 
         <div class="mp-part-card" style="margin-bottom:12px;">
-          <span class="mp-badge-blue">STEP 5 · 정비·세차 타임라인 & 통합 차계부 달력</span>
+          <span class="mp-badge-blue">STEP 5 · 정비 기록 & 통합 차계부 달력</span>
           <h3 style="font-size:var(--text-body); font-weight:800; margin:8px 0 5px;">연료별 맞춤 25종 소모품과 월간·연간 지출 관리</h3>
           <p style="font-size:var(--text-footnote); color:var(--mp-grey-700); line-height:1.58;">
-            • <strong>[정비]</strong> 탭은 내 차 연료 타입(가솔린·디젤·하이브리드·전기차)에 맞지 않는 항목을 자동으로 숨기고, 각 항목을 누르면 소모율 링과 정비소·세차장 타임라인을 보여줘요.<br/>
-            • 사이드 메뉴의 <strong>[차계부 · 구매/정비 달력]</strong>에서는 정비·세차·부품 구매·주유 내역을 <strong>월간 달력</strong>과 <strong>1년 보기</strong>로 전환해 연간 총 지출까지 한눈에 확인할 수 있어요.
+            • <strong>[정비]</strong> 탭은 내 차 연료 타입(가솔린·디젤·하이브리드·전기차)에 맞지 않는 항목을 자동으로 숨겨요. 그룹을 펼쳐 <strong>[오늘 완료]</strong>로 바로 기록하거나, <strong>[주기·수정]</strong>으로 교체 주기와 날짜를 고칠 수 있어요. 쓰지 않는 항목은 <strong>[숨김]</strong>으로 정리하세요.<br/>
+            • 항목을 누르면 소모율 링과 정비소·세차장 타임라인이 보이고, 타임라인 기록을 누르면 그날의 차계부 달력으로 이동해요.<br/>
+            • 사이드 메뉴의 <strong>[차계부 · 구매/정비 달력]</strong>에서 정비·세차·부품 구매·주유 내역을 <strong>월간 달력</strong>과 <strong>1년 보기</strong>로 확인하고, 기록의 <strong>[상세보기]</strong>에서 날짜·금액·장소·주행거리·메모를 바로 고칠 수 있어요.
           </p>
         </div>
 
@@ -716,10 +734,10 @@ export function getAppTipsHtml() {
           <span class="mp-badge-grey">STEP 6 · 다크모드 · 글자 크기 · 알림 · 백업 팁</span>
           <h3 style="font-size:var(--text-body); font-weight:800; margin:8px 0 5px;">내 사용 환경에 맞게 편하게 설정하세요</h3>
           <p style="font-size:var(--text-footnote); color:var(--mp-grey-700); line-height:1.58;">
-            • <strong>다크모드 & 글자 크기</strong>: [설정]에서 테마(시스템 자동 / 라이트 / 다크)와 글자 크기(작게 / 보통 / 크게)를 바로 바꿀 수 있어요.<br/>
-            • <strong>자동 알림</strong>: 주간 주행거리 입력 알림(매주 1회)과 소모품 교체 임박(80%↑) 알림을 지원해요.<br/>
-            • <strong>스와이프 & 뒤로가기</strong>: 5개 탭은 좌우로 부드럽게 밀어 전환할 수 있고, 각 탭 메인 화면에서 뒤로가기를 2초 내 2번 누르면 앱이 종료돼요.<br/>
-            • <strong>안전 백업</strong>: [설정]의 <strong>JSON 백업 파일 내보내기/가져오기</strong>로 기기 변경 시 내 차량·정비세트·차계부 기록을 그대로 복원할 수 있어요.
+            • <strong>다크모드 & 글자 크기</strong>: [설정]에서 테마(시스템 자동 / 라이트 / 다크)와 글자 크기(작게 / 보통 / 크게 / 매우 크게)를 바로 바꿀 수 있어요. 테마는 화면이 부드럽게 겹치며 바뀌어요.<br/>
+            • <strong>자동 알림</strong>: 주간 주행거리 입력 알림(매주 1회)과, 소모율이 90%에 도달하거나 교체 시기가 지난 항목을 알려 주는 소모품 알림을 지원해요. 밤 10시~아침 8시에는 알림을 보내지 않고, 알림을 누르면 해당 정비 항목 화면이 바로 열려요.<br/>
+            • <strong>스와이프 & 뒤로가기</strong>: 5개 탭은 좌우로 밀어 전환할 수 있고, 각 탭 메인 화면에서 뒤로가기를 2초 안에 2번 누르면 앱이 종료돼요.<br/>
+            • <strong>안전 백업</strong>: [설정]의 <strong>JSON 백업 파일 내보내기/가져오기</strong>로 기기를 바꿔도 내 차량·정비세트·차계부 기록을 그대로 복원할 수 있어요.
           </p>
         </div>
   `;

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://appassets.androidplatform.net; script-src 'self' https://appassets.androidplatform.net; style-src 'self' 'unsafe-inline' https://appassets.androidplatform.net https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob: https://appassets.androidplatform.net; media-src 'self' blob: mediastream:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self';" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>파츠노트 v3.1.21</title>
+  <title>파츠노트 v3.1.22</title>
   <link id="pretendardFontCss" rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base_layout.css" />
@@ -841,15 +841,15 @@
       <div id="fpScreenNotice" style="display:none;">
         <div class="mp-part-card" style="margin-bottom:16px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <span class="mp-badge-blue">v3.1.21 · 최신 정식판</span>
+            <span class="mp-badge-blue">v3.1.22 · 최신 정식판</span>
             <span style="font-size:var(--text-footnote); color:var(--mp-grey-500);">2026.12.19</span>
           </div>
-          <h3 style="font-size:var(--text-body); font-weight:700; margin-bottom:6px;">검수 결과와 화면 전환이 더 잘 보이게 움직임을 더했어요</h3>
+          <h3 style="font-size:var(--text-body); font-weight:700; margin-bottom:6px;">정비 항목 이름이 잘리지 않고, 앱 사용법을 새로 정리했어요</h3>
           <p style="font-size:var(--text-footnote); color:var(--mp-grey-700); line-height:1.55;">
-            • <strong>바코드 검수 결과</strong>: 스캔할 때마다 결과 상자가 0.3초 동안 강조돼요. 품번이 맞으면 살짝 튀어나오고, 구형 품번이거나 목록에 없는 품번이면 좌우로 흔들려요. 소리와 진동도 결과마다 달라서 화면을 보지 않아도 알 수 있어요(일치: 짧게 1번 · 구형 품번: 짧게 2번 · 목록에 없음: 길게 1번).<br/>
-            • <strong>차량 등록 단계</strong>: 다음 단계는 오른쪽에서, 이전 단계는 왼쪽에서 밀려 들어와 지금 어느 방향으로 가는지 알 수 있어요.<br/>
-            • <strong>라이트·다크 전환</strong>: 화면이 한 번에 확 바뀌지 않고 부드럽게 겹치며 바뀌어요.<br/>
-            • <strong>정비 목록 여백</strong>: 정비 그룹을 펼쳤을 때 맨 위 항목이 위쪽 구분선에 바로 붙던 문제를 고쳐 여유 공간을 뒀어요.
+            • <strong>정비 항목 이름</strong>: 정비 그룹을 펼쳤을 때 '…'으로 잘리던 긴 항목 이름이 끝까지 보여요. 화면 폭이 좁으면 [기록필요]·[숨김] 버튼이 이름 아래 오른쪽으로 내려가 이름을 한 줄로 읽을 수 있어요.<br/>
+            • <strong>정비세트 버튼 정리</strong>: [불러오기] · [+ 새 세트] · [모두 펼치기]를 제목 아래 한 줄에 나란히 놓아, [모두 펼치기]만 따로 떨어져 생기던 빈 공간을 없앴어요.<br/>
+            • <strong>앱 사용법 최신화</strong>: 세트 공유, 장바구니 선택 삭제, 바코드 결과별 진동, 차계부 기록 수정, 매우 크게 글자 크기 등 지금 기능에 맞게 사용법을 다시 썼어요.<br/>
+            • <strong>알림 안내 바로잡기</strong>: 소모품 알림 기준이 실제로는 소모율 90%인데 설정과 안내 문구에 80%로 적혀 있던 것을 고쳤어요.
           </p>
         </div>
         <div id="noticeArchiveContainer"></div>
@@ -956,7 +956,7 @@
           <div class="menu-row-item" data-action="toggleSetting" data-setting="maintAlertNotify">
             <div style="padding-right:10px; min-width:0; flex:1;">
               <div style="font-size:var(--text-body); font-weight:600;">소모품 교체 임박 자동 알림</div>
-              <div style="font-size:var(--text-footnote); font-weight:400; color:var(--mp-grey-500);">소모율 80% 이상이거나 교체 시기가 지난 항목이 있으면 알려드려요</div>
+              <div style="font-size:var(--text-footnote); font-weight:400; color:var(--mp-grey-500);">소모율이 90%에 도달하거나 교체 시기가 지난 항목이 있으면 알려드려요</div>
             </div>
             <button type="button" class="mp-switch on" id="sw-maintAlertNotify" role="switch" aria-checked="true" aria-label="소모품 교체 임박 자동 알림"></button>
           </div>
@@ -1060,7 +1060,7 @@
               <div style="font-size:var(--text-subhead); font-weight:600; color:var(--mp-grey-700);">앱 버전 정보</div>
               <div style="font-size:var(--text-footnote); font-weight:400; color:var(--mp-grey-500);">파츠노트 정식판 · Bento Pulse</div>
             </div>
-            <span id="settingsVersionLabel" class="mpc-code-num" style="font-size:var(--text-footnote); font-weight:700; color:var(--accent-primary-dark); white-space:nowrap;">v3.1.21 (Build 3121)</span>
+            <span id="settingsVersionLabel" class="mpc-code-num" style="font-size:var(--text-footnote); font-weight:700; color:var(--accent-primary-dark); white-space:nowrap;">v3.1.22 (Build 3122)</span>
           </div>
         </div>
       </div>
