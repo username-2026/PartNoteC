@@ -29,6 +29,19 @@ export function getNoticeArchiveHtml() {
   return `
 <div class="mp-part-card" style="margin-bottom:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="mp-badge-blue">v3.1.19</span>
+            <span style="font-size:var(--text-footnote); color:var(--mp-grey-500);">2026.12.19</span>
+          </div>
+          <h3 style="font-size:var(--text-body); font-weight:700; margin-bottom:6px;">버튼·글자·색을 더 보기 편하게 다듬었어요</h3>
+          <p style="font-size:var(--text-footnote); color:var(--mp-grey-700); line-height:1.55;">
+            • <strong>누르기 쉬운 버튼</strong>: 작은 버튼과 칩도 손가락으로 누르는 영역을 48dp 이상으로 넓혔어요. 내 정비 세트의 [+ 담기]와 [삭제] 사이도 12px로 벌려 잘못 누르는 일을 줄였어요.<br/>
+            • <strong>읽기 쉬운 글자</strong>: 글자 크기를 12·14·15·17px 4단계로 정리하고, 본문과 버튼 글자는 14px 이상으로 키웠어요.<br/>
+            • <strong>잘리지 않는 글자</strong>: 글자를 크게 설정하거나 좁은 화면·폴더블에서도 차대번호, 연료·주행거리 칩, 차계부 금액, 버튼 글자가 '…'으로 잘리지 않고 모두 보여요.<br/>
+            • <strong>헷갈리지 않는 색</strong>: 선택된 칩은 연한 파랑으로 바꿔 파란 버튼과 구분되게 했고, 누를 수 없는 '정비탭 연동' 글자는 회색으로 바꿨어요.
+          </p>
+        </div>
+<div class="mp-part-card" style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <span class="mp-badge-blue">v3.1.18</span>
             <span style="font-size:var(--text-footnote); color:var(--mp-grey-500);">2026.12.19</span>
           </div>

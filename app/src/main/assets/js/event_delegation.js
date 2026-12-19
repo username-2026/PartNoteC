@@ -9,7 +9,7 @@ import { addQuickKm, closeMaintEditModal, closeSpecEditModal, fillMaintEditWithT
 import { closeFullPageWindow, closeModalOnBg, closeSideMenuDrawer, closeSideMenuOnBg, handleFullPageBack, openFullPageWindow, openSideMenuDrawer, switchTab } from "./navigation.js";
 import { closeBarcodeScannerModal, confirmStopCameraScan, dismissStopCameraPrompt, handleBarcodePhotoUploadScan, handleScannerViewfinderClick, openBarcodeScannerModal, processScannedBarcode, resetAllVerifiedStates, scanOneCountForItem, startRealCameraScan } from "./scanner.js";
 import { addOrUpdateCounterCartItem, addQuickPartFromCounterTab, cancelCartSelectionMode, enterCartSelectionMode, CART_LONG_PRESS_MS, changeCartQty, clearAllCartItems, closeMechanicSummaryModal, closePhoneBriefModal, deleteSelectedCartItems, enterCartSelectionWithItem, openDetailModal, openMechanicSummaryModal, openPhoneBriefModal, removeFromCart, shareCartListNative, swapCartEntryToImproved, toggleCartItemSelection, toggleCounterCardExpand, toggleCounterPurchased, togglePhoneBriefCalled, toggleSelectAllCartItems, updateCartItemManualPrice } from "./tab_counter.js";
-import { addSingleSetItemToCounter, addWholeMaintSetToCounter, applySupersessionInRegModal, closeConfirmDeleteSetModal, closeCreateMaintSetModal, closePartCaptureOcrModal, confirmCreateMaintSet, confirmExecuteDeleteMaintSet, createInlineSetFromPartModal, deleteItemFromMaintSet, deleteMaintSetGroup, extractCandidatePartNumbersFromText, onRegPartNoLiveCheck, openCreateMaintSetModal, openPartCaptureOcrModal, readClipboardForPartRegistration, saveVerifiedPartToSet, selectClipboardCandidatePn, selectRegPartSourceOption, selectRegTargetSetOption, toggleAllMaintSetsAccordion, toggleInlineQuickSetCreator, toggleMaintSetAccordion, toggleRegPartSourceAccordion, toggleRegTargetSetAccordion } from "./tab_sets.js";
+import { addSingleSetItemToCounter, addWholeMaintSetToCounter, applySupersessionInRegModal, closeConfirmDeleteSetModal, closeCreateMaintSetModal, closePartCaptureOcrModal, confirmCreateMaintSet, confirmExecuteDeleteMaintSet, createInlineSetFromPartModal, deleteItemFromMaintSet, deleteMaintSetGroup, extractCandidatePartNumbersFromText, onRegPartNoLiveCheck, openCreateMaintSetModal, openPartCaptureOcrModal, readClipboardForPartRegistration, renderMyMaintSetsView, saveVerifiedPartToSet, selectClipboardCandidatePn, selectRegPartSourceOption, selectRegTargetSetOption, toggleAllMaintSetsAccordion, toggleInlineQuickSetCreator, toggleMaintSetAccordion, toggleRegPartSourceAccordion, toggleRegTargetSetAccordion } from "./tab_sets.js";
 import { copySinglePartNo, copyVinToClipboard, formatCommaInputElement } from "./utils_common.js";
 import { filterWizardGlobalModels, filterWizardModels, finishPostAddCarSetup, goAddCarWizardStep, handleVinSearch, onWizardVinInput, quickPickWizardModel, registerNewVehicle, requestDeleteMyCar, selectAllVehiclesMode, selectMyCar, selectWizardBrand, selectWizardFuelType, selectWizardModel, selectWizardSegment, selectWizardYear, toggleVinDecodeAccordion } from "./vin_and_garage.js";
 
@@ -69,7 +69,7 @@ import { filterWizardGlobalModels, filterWizardModels, finishPostAddCarSetup, go
       requestDeleteMyCar: (el) => requestDeleteMyCar(el.dataset.carId),
 
       // 내 정비 세트 탭 · 클립보드 품번 등록
-      clearPartKeywordInput: () => clearPartKeywordInput(),
+      clearPartKeywordInput: () => { clearPartKeywordInput(); renderMyMaintSetsView(); },
       openPartCaptureOcrModal: (el) => openPartCaptureOcrModal(el.dataset.setId || undefined),
       closePartCaptureOcrModal: () => closePartCaptureOcrModal(),
       openCreateMaintSetModal: () => openCreateMaintSetModal(),
@@ -315,7 +315,7 @@ import { filterWizardGlobalModels, filterWizardModels, finishPostAddCarSetup, go
         if (!t.id) return;
         if (t.id === "vinInput") onVinInputChange(t.value);
         else if (t.id === "homeCurrentKmInput") renderHomeKmDeltaBadge();
-        else if (t.id === "partKeyword") onPartKeywordInput(t);
+        else if (t.id === "partKeyword") { onPartKeywordInput(t); renderMyMaintSetsView(); }
         else if (t.id === "ocrPasteTextInput") extractCandidatePartNumbersFromText(t.value);
         else if (t.id === "regPartNoInput") onRegPartNoLiveCheck(t.value);
         else if (t.id === "wizardGlobalSearchInput") filterWizardGlobalModels(t.value);

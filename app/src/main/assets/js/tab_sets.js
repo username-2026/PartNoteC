@@ -17,28 +17,11 @@ import { clampCostValue, createUniqueId, escapeHtmlSafe, formatPartNoDisplay, fo
       if (el) el.classList.toggle("expanded", Boolean(expandedMaintSetMap[setId]));
     }
 
-    export function toggleAllMaintSetsAccordion() {
-      const car = getActiveCarObj();
-      const carSets = store.myMaintSets.filter(s => store.currentPresetKey === "ALL" || !s.carId || s.carId === "ALL" || (car && s.carId === car.id));
-      const allOpen = carSets.length > 0 && carSets.every(s => Boolean(expandedMaintSetMap[s.id]));
-      carSets.forEach(s => { expandedMaintSetMap[s.id] = !allOpen; });
-      renderMyMaintSetsView();
-    }
-
-    export function renderMyMaintSetsView() {
-      const container = document.getElementById("myMaintSetsContainer");
-      const headerBar = document.getElementById("maintSetsHeaderBar");
-      if (!container) return;
+    // 현재 차량의 세트와, 그중 검색어에 맞아 화면에 보이는 세트
+    function getVisibleMaintSets() {
       const car = getActiveCarObj();
       const kw = (document.getElementById("partKeyword")?.value || "").trim().toLowerCase();
-
       const carSets = store.myMaintSets.filter(s => store.currentPresetKey === "ALL" || !s.carId || s.carId === "ALL" || (car && s.carId === car.id));
-
-      // 첫 세트가 있고 아무 것도 펼침 상태가 설정되지 않았다면 첫 세트만 기본 펼침
-      if (carSets.length > 0 && Object.keys(expandedMaintSetMap).length === 0) {
-        expandedMaintSetMap[carSets[0].id] = true;
-      }
-
       const filteredSets = carSets.filter(s => {
         if (!kw) return true;
         const matchTitle = (s.title || "").toLowerCase().includes(kw) || (s.memo || "").toLowerCase().includes(kw);
@@ -49,19 +32,51 @@ import { clampCostValue, createUniqueId, escapeHtmlSafe, formatPartNoDisplay, fo
         );
         return matchTitle || matchItems;
       });
+      return { car, kw, carSets, filteredSets };
+    }
+
+    function areAllMaintSetsOpen(sets) {
+      return sets.length > 0 && sets.every(s => Boolean(expandedMaintSetMap[s.id]));
+    }
+
+    // [모두 펼치기 / 모두 접기]: 버튼 글자와 같은 기준(화면에 보이는 세트)으로 펼치고 접습니다.
+    // 검색 중에는 결과 세트가 모두 펼쳐져 보이므로 버튼을 표시하지 않습니다.
+    export function toggleAllMaintSetsAccordion() {
+      const { filteredSets } = getVisibleMaintSets();
+      const allOpen = areAllMaintSetsOpen(filteredSets);
+      filteredSets.forEach(s => { expandedMaintSetMap[s.id] = !allOpen; });
+      renderMyMaintSetsView();
+    }
+
+    export function renderMyMaintSetsView() {
+      const container = document.getElementById("myMaintSetsContainer");
+      const headerBar = document.getElementById("maintSetsHeaderBar");
+      if (!container) return;
+      const { car, kw, carSets, filteredSets } = getVisibleMaintSets();
+
+      // 첫 세트가 있고 아무 것도 펼침 상태가 설정되지 않았다면 첫 세트만 기본 펼침
+      if (carSets.length > 0 && Object.keys(expandedMaintSetMap).length === 0) {
+        expandedMaintSetMap[carSets[0].id] = true;
+      }
 
       if (headerBar) {
-        const allOpen = filteredSets.length > 0 && filteredSets.every(s => Boolean(expandedMaintSetMap[s.id]));
+        const allOpen = areAllMaintSetsOpen(filteredSets);
         headerBar.innerHTML = `
           <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
             <span style="font-size:var(--text-body); font-weight:900; color:var(--mp-grey-900); white-space:nowrap;">내 정비 세트</span>
             <span class="bento-chip">${filteredSets.length}개</span>
           </div>
-          <div style="display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:6px; min-width:0;">
-            ${filteredSets.length >= 2 ? `<button type="button" class="btn-mp-light" style="padding:5px 10px; font-size:var(--text-footnote); font-weight:800; border-radius:var(--radius-pill);" data-action="toggleAllMaintSetsAccordion">${allOpen ? "모두 접기" : "모두 펼치기"}</button>` : ""}
+          <div style="display:flex; align-items:stretch; justify-content:flex-end; flex-wrap:wrap; gap:8px; min-width:0; margin-left:auto;">
             <button type="button" class="btn-mp-light" style="min-height:34px; padding:6px 12px; font-size:var(--text-footnote); font-weight:800; border-radius:var(--radius-pill);" data-action="triggerImportMaintSetShareJson" aria-label="공유받은 정비 세트 파일 불러오기">불러오기</button>
             <button type="button" class="btn-mp-soft-blue" style="min-height:34px; padding:6px 12px; font-size:var(--text-footnote); font-weight:800; border-radius:var(--radius-pill);" data-action="openCreateMaintSetModal">+ 새 세트</button>
           </div>
+          ${!kw && filteredSets.length >= 2 ? `
+          <div class="set-sec-tools">
+            <button type="button" class="set-expand-all-btn${allOpen ? " is-open" : ""}" data-action="toggleAllMaintSetsAccordion" aria-expanded="${allOpen ? "true" : "false"}">
+              <span>${allOpen ? "모두 접기" : "모두 펼치기"}</span>
+              <span class="set-expand-all-chev">${svgSpriteIcon("chev-down", 14)}</span>
+            </button>
+          </div>` : ""}
         `;
       }
 

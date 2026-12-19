@@ -10,7 +10,7 @@
 | 항목 | 값 |
 |---|---|
 | **앱 이름** | 파츠노트 (PartsNote · 패키지 `com.cosmo.partsnote`) |
-| **현재 버전** | `v3.1.19` (`versionCode = 3119`, `versionName = "3.1.19"`) |
+| **현재 버전** | `v3.1.20` (`versionCode = 3120`, `versionName = "3.1.20"`) |
 | **패키지명 (`applicationId`)** | `com.cosmo.partsnote` |
 | **아키텍처** | Android Native Kotlin (`WebView` + `WebViewAssetLoader` + `WorkManager`) + 모듈형 HTML/CSS/JS |
 | **Android SDK** | `compileSdk = 35`, `minSdk = 26`, `targetSdk = 35` |
@@ -127,6 +127,11 @@
 
 ## 4. 완료된 작업 이력 (Release History)
 
+- **`v3.1.20` (Build 3120)**
+  - **내 정비 세트 [모두 펼치기 / 모두 접기] 버튼 배치·동작 정리 & 세트 검색 즉시 반영**:
+    - 원인: 헤더 오른쪽에 알약 버튼 3개([모두 펼치기]·[불러오기]·[+ 새 세트])를 한 줄에 넣어 360px에서 1+2, 412px에서 2+1로 들쭉날쭉 줄바꿈되고 높이(30px · 34px)가 달랐음. 버튼 글자는 검색 결과 세트 기준, 동작은 차량 전체 세트 기준이라 검색 중 "모두 접기"를 누르면 오히려 펼쳐지는 경우가 있었음.
+    - `tab_sets.js`, `components.css`: [모두 펼치기]를 헤더 아래 오른쪽 정렬 텍스트 버튼 줄(`.set-sec-tools` · `.set-expand-all-btn`, 36px + 48dp 누름 영역, 펼침 시 화살표 180° 회전)로 분리하고, 헤더 버튼 묶음은 줄바꿈 시에도 오른쪽 정렬(`margin-left: auto`, 간격 8px). `getVisibleMaintSets()` · `areAllMaintSetsOpen()`으로 글자와 동작 기준을 화면에 보이는 세트로 통일하고, 검색 중에는 결과 세트가 모두 펼쳐지므로 버튼을 숨김.
+    - `event_delegation.js`: 세트 검색창(`#partKeyword`) 입력·지우기 시 `renderMyMaintSetsView()`를 호출해 목록이 즉시 걸러지도록 수정(기존에는 상단 차량 배너만 갱신되고 목록이 바뀌지 않았음).
 - **`v3.1.19` (Build 3119)**
   - **apple-hig · apple-design · mobile-design 리뷰 높음·중간 항목 일괄 수정 (버튼 · 여백 · 글자 크기 · 색)**:
     - 버튼(`components.css`, `base_layout.css`, `tabs.css`, `tab_sets.js`): 작은 버튼·칩 22종의 보이지 않는 누름 영역을 하나의 규칙(`::after` `width/height: max(100%, 48px)`)으로 모아 안드로이드 48dp를 확보하고, 홈 `.mpc-vin-summary-bar` 높이 40→48px, 정비 세트 품목 `[+ 담기]`를 연한 파랑(`btn-mp-soft-blue`)으로 바꿔 강조 버튼 수를 줄임.
