@@ -96,7 +96,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-size: 0.74rem;
+  font-size: var(--text-caption);
   cursor: pointer;
 }
 
@@ -119,7 +119,7 @@ body {
   color: #FFFFFF;
   padding: 10px 16px;
   border-radius: var(--radius-lg);
-  font-size: 0.78rem;
+  font-size: var(--text-footnote);
   font-weight: 700;
   line-height: 1.38;
   text-align: center;
@@ -155,7 +155,7 @@ body {
 .nav-cart-badge {
   background: var(--mp-red);
   color: #FFFFFF;
-  font-size: 0.74rem;
+  font-size: var(--text-caption);
   font-weight: 900;
   min-width: 18px;
   height: 18px;
@@ -167,7 +167,7 @@ body {
 }
 
 .mp-bottom-bar .mp-tab-btn {
-  font-size: 0.74rem;
+  font-size: var(--text-caption);
   padding: 2px 0;
 }
 
@@ -260,12 +260,6 @@ textarea::placeholder {
   color: var(--text-primary) !important;
 }
 
-.nav-menu-icon-btn::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-}
-
 .nav-brand-title {
   font-size: 1.2rem !important;
   font-weight: 800 !important;
@@ -286,7 +280,7 @@ textarea::placeholder {
   position: relative;
   color: var(--mp-grey-500) !important;
   font-weight: 600 !important;
-  font-size: 0.74rem !important;
+  font-size: var(--text-caption) !important;
   gap: 3px !important;
   border-radius: var(--radius-lg) !important;
 }

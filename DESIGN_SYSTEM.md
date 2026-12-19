@@ -28,6 +28,6 @@
 
 ## 4. 불변 규칙
 - 숫자·금액·날짜 `tabular-nums`, VIN·품번 `.mpc-code-num` 슬래시 제로.
-- WCAG AA(본문 4.5:1), 터치 44px, `prefers-reduced-motion` 대응.
+- WCAG AA(본문 4.5:1), 터치 48dp · 버튼 간격 8px 이상, 글자 12/14/15/17px 4단계 토큰, `prefers-reduced-motion` 대응.
 - 비표준 픽셀 `border-radius` 금지(반드시 `var(--radius-*)`).
 - `backdrop-filter` 블러·무한 셰이머 금지(120Hz 유지).

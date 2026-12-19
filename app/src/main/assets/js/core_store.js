@@ -197,9 +197,9 @@ import { decodeVinLive, renderCatalog } from "./vin_and_garage.js";
     ];
 
 
-    export const APP_VERSION_SHORT = "3.1.18";
-    export const APP_VERSION_FULL = "3.1.18 (Build 3118)";
-    export const APP_VERSION_STRING = "3.1.18";
+    export const APP_VERSION_SHORT = "3.1.19";
+    export const APP_VERSION_FULL = "3.1.19 (Build 3119)";
+    export const APP_VERSION_STRING = "3.1.19";
 
     export function getLocalTodayIso(dateObj) {
       const d = dateObj instanceof Date ? dateObj : new Date();

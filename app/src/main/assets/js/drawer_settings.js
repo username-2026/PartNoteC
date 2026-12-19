@@ -656,16 +656,16 @@ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
         <div class="oss-item-card">
           <div class="oss-item-title">
             <span>${escapeHtmlSafe(item.name)}</span>
-            <span class="mp-badge-blue" style="font-size:0.74rem;">${escapeHtmlSafe(item.license)}</span>
+            <span class="mp-badge-blue" style="font-size:var(--text-caption);">${escapeHtmlSafe(item.license)}</span>
           </div>
           <div class="oss-item-artifact">${escapeHtmlSafe(item.artifact)}</div>
           <div class="oss-item-desc">${escapeHtmlSafe(item.desc)}</div>
-          <div style="font-size:0.74rem; color:var(--mp-grey-500); margin-top:4px;">${escapeHtmlSafe(item.copyright)}</div>
+          <div style="font-size:var(--text-footnote); color:var(--mp-grey-500); margin-top:4px;">${escapeHtmlSafe(item.copyright)}</div>
         </div>
       `).join("") + `
         <div class="mp-part-card" style="margin-top:10px; background:var(--mpc-tile-bg);">
-          <div style="font-size:0.78rem; font-weight:700; color:var(--mp-grey-800); margin-bottom:4px;">Apache License Version 2.0</div>
-          <div style="font-size:0.76rem; color:var(--mp-grey-600); font-family:monospace; line-height:1.45; word-break:break-word;">
+          <div style="font-size:var(--text-footnote); font-weight:700; color:var(--mp-grey-800); margin-bottom:4px;">Apache License Version 2.0</div>
+          <div style="font-size:var(--text-footnote); color:var(--mp-grey-600); font-family:monospace; line-height:1.45; word-break:break-word;">
             Licensed under the Apache License, Version 2.0 (the "License"); you may not use these files except in compliance with the License. You may obtain a copy of the License at https://www.apache.org/licenses/LICENSE-2.0.
           </div>
           <details class="oss-license-details">
@@ -674,8 +674,8 @@ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
           </details>
         </div>
         <div class="mp-part-card" style="margin-top:8px; background:var(--mpc-tile-bg);">
-          <div style="font-size:0.78rem; font-weight:700; color:var(--mp-grey-800); margin-bottom:4px;">SIL Open Font License 1.1</div>
-          <div style="font-size:0.76rem; color:var(--mp-grey-600); font-family:monospace; line-height:1.45; word-break:break-word;">
+          <div style="font-size:var(--text-footnote); font-weight:700; color:var(--mp-grey-800); margin-bottom:4px;">SIL Open Font License 1.1</div>
+          <div style="font-size:var(--text-footnote); color:var(--mp-grey-600); font-family:monospace; line-height:1.45; word-break:break-word;">
             Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
           </div>
           <details class="oss-license-details">

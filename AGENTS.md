@@ -10,7 +10,7 @@
 | 항목 | 값 |
 |---|---|
 | **앱 이름** | 파츠노트 (PartsNote · 패키지 `com.cosmo.partsnote`) |
-| **현재 버전** | `v3.1.18` (`versionCode = 3118`, `versionName = "3.1.18"`) |
+| **현재 버전** | `v3.1.19` (`versionCode = 3119`, `versionName = "3.1.19"`) |
 | **패키지명 (`applicationId`)** | `com.cosmo.partsnote` |
 | **아키텍처** | Android Native Kotlin (`WebView` + `WebViewAssetLoader` + `WorkManager`) + 모듈형 HTML/CSS/JS |
 | **Android SDK** | `compileSdk = 35`, `minSdk = 26`, `targetSdk = 35` |
@@ -127,6 +127,13 @@
 
 ## 4. 완료된 작업 이력 (Release History)
 
+- **`v3.1.19` (Build 3119)**
+  - **apple-hig · apple-design · mobile-design 리뷰 높음·중간 항목 일괄 수정 (버튼 · 여백 · 글자 크기 · 색)**:
+    - 버튼(`components.css`, `base_layout.css`, `tabs.css`, `tab_sets.js`): 작은 버튼·칩 22종의 보이지 않는 누름 영역을 하나의 규칙(`::after` `width/height: max(100%, 48px)`)으로 모아 안드로이드 48dp를 확보하고, 홈 `.mpc-vin-summary-bar` 높이 40→48px, 정비 세트 품목 `[+ 담기]`를 연한 파랑(`btn-mp-soft-blue`)으로 바꿔 강조 버튼 수를 줄임.
+    - 여백(`tab_sets.js`, `components.css`): 세트 품목 `[+ 담기]`–`[삭제]` 간격 5→12px, 홈 주행거리 빠른 추가 칩 간격 5→8px. 리뷰의 "정비 그룹 제목–첫 항목 0.3px"는 접힌 아코디언 안 요소를 잰 측정 오류로 확인(실제 12px)되어 수정하지 않음.
+    - 글자 크기(`tokens.css` 외 CSS·JS·`index.html` 662곳): 1rem 미만 글자를 `--text-caption`(12px) · `--text-footnote`(14px) · `--text-subhead`(15px) · `--text-body`(17px) 4단계 토큰으로 일원화(본문·버튼 글자 14px 이상, `.cal-year-cnt` 10.9px→12px). 큰 글씨·좁은 화면·폴더블 말줄임 제거: WPC VIN·정비 탭 차량 배지·타일 제목 줄바꿈 허용, 연료 칩 `minmax(max-content, 1fr)`, 주행거리 칩 380px 이하 2열, 차계부 합계 폰 화면 2열, 대리점 검수 타일 버튼·설정 사진 버튼·차계부 하단 버튼 줄바꿈, 설정 테마 선택 아이콘 위 배치(48px), 정비 상세 제목·계기판 `keep-all`, 폴더블 장바구니 `[선택]` 안내 줄 전체 폭 배치.
+    - 색(`tabs.css`, `components.css`, `theme_dark.css`, `index.html`): 선택된 차량·연료·정비 필터·차계부 칩을 주 버튼과 같은 채움 파랑 대신 연한 파랑(`#EAF0FF` + `#0F45D9`, 6.41:1)으로 바꾸고 다크모드 선택 칩이 기본 칩 `!important`에 가려지던 문제 수정, 누를 수 없는 "정비탭 연동"을 회색으로 변경.
+    - `run_regression.js`: 48dp 누름 영역 규칙·4단계 글자 토큰·1rem 미만 하드코딩 글자 0건 검증 추가.
 - **`v3.1.18` (Build 3118)**
   - **장바구니 롱프레스 0.5초 단축 & 누름·선택 표시가 실제로 보이도록 수정**:
     - 원인: 실기기에서 3초 이상 누르면 선택 모드가 정상 진입함을 확인. 2초 임계값이 안드로이드 표준(약 0.5초)보다 4배 길었고, `.mp-part-card`의 배경·테두리 `!important`(라이트 `components.css`, 다크 `theme_dark.css`)가 `.is-long-pressing`·`.is-selected` 표시를 덮어 누르는 동안 아무 피드백이 없어 사용자가 2초 전에 손을 떼고 있었음.

@@ -52,9 +52,19 @@ typography:
     fontSize: 15px
     fontWeight: 600
     lineHeight: 1.45
+  footnote:
+    fontFamily: Pretendard Variable
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 1.45
+  caption:
+    fontFamily: Pretendard Variable
+    fontSize: 12px
+    fontWeight: 700
+    lineHeight: 1.3
   eyebrow:
     fontFamily: Pretendard Variable
-    fontSize: 13px
+    fontSize: 12px
     fontWeight: 800
     lineHeight: 1.2
     letterSpacing: -0.01em
@@ -109,7 +119,9 @@ components:
 
 ## 3. Typography
 - 핵심 수치(주행거리·합계 금액·소모율)는 `display-num`(34px · 900 · tnum)으로 크게.
-- 타일 상단에는 작은 eyebrow 라벨(13px · 800)로 맥락만 짧게 표시합니다.
+- 타일 상단에는 작은 eyebrow 라벨(12px · 800)로 맥락만 짧게 표시합니다.
+- 본문 이하 글자는 `tokens.css`의 4단계 토큰만 씁니다: `--text-caption` 12px(배지·라벨) · `--text-footnote` 14px(보조 설명·버튼 글자) · `--text-subhead` 15px(목록·카드 본문) · `--text-body` 17px(본문·타일 제목). `rem`이라 글자 크기 설정에 따라 함께 커집니다.
+- 글자를 크게 설정해도 말줄임(…) 대신 줄바꿈·2열 배치로 모든 글자를 보여 줍니다. 한글은 `word-break: keep-all`로 단어 중간에서 끊지 않습니다.
 - VIN·품번은 슬래시 제로(`.mpc-code-num`, `"tnum" 1, "zero" 1`)를 유지합니다.
 
 ## 4. Layout
@@ -132,9 +144,10 @@ components:
 - **pass-hero**: 대리점 제시용 블루 강조 타일(흰색 대형 VIN + 흰 버튼).
 - **pn-plate**: 품번 강조 인셋 박스(큰 슬래시 제로 품번 + 복사 버튼).
 - **floating-tab-bar**: 화면 하단에서 떠 있는 둥근 탭바, 활성 탭은 블루 소프트 알약.
+- **선택 칩**(차량·연료·정비 필터·차계부 분류): 선택 상태는 주 버튼과 같은 채움 파랑을 쓰지 않고 연한 파랑 바탕(`#EAF0FF`) + 파란 테두리·글자(`#0F45D9`)로 표시해, 한 색이 한 의미(누르면 실행)만 갖게 합니다.
 
 ## 8. Do's and Don'ts
 - Do: 한 타일에는 하나의 핵심 정보만. 숫자는 크게, 설명은 짧게.
-- Do: 모든 터치 영역 44px 이상, 본문 대비 4.5:1 이상.
+- Do: 모든 터치 영역 48dp(안드로이드 기준) 이상, 인접 버튼 간격 8px 이상, 본문 대비 4.5:1 이상.
 - Don't: 좌측 컬러 스파인·점선 절취선·실선 표제란 같은 장식 테두리.
 - Don't: 포인트 색 2개 이상 혼용, 무한 반복 애니메이션, 과도한 블러.

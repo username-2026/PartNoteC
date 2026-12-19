@@ -47,9 +47,11 @@
   --space-4: 16px;
   --space-5: 20px;
   --space-6: 24px;
-  --text-xs: 0.76rem;
-  --text-sm: 0.88rem;
-  --text-base: 1rem;
+  /* 본문 이하 글자 크기 4단계(기준 17px · rem이라 글자 크기 설정에 따라 함께 커집니다) */
+  --text-caption: 0.706rem;  /* 12px · 배지·태그·항목 라벨 (HIG Caption 1 · Material Label Small) */
+  --text-footnote: 0.824rem; /* 14px · 보조 설명·버튼 글자 (Material Body Medium · Label Large) */
+  --text-subhead: 0.882rem;  /* 15px · 목록 항목·카드 본문 */
+  --text-body: 1rem;         /* 17px · 본문·타일 제목 (HIG Body) */
   --text-lg: 1.12rem;
   --text-xl: 1.29rem;
 

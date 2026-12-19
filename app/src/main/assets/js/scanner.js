@@ -12,7 +12,7 @@ import { escapeHtmlSafe, formatPartNoDisplay, persistAllStateToStorage } from ".
       const box = document.getElementById("barcodeQuickTestList");
       if (!box) return;
       if (store.cart.length === 0) {
-        box.innerHTML = `<div style="font-size:0.75rem; color:var(--mp-grey-500); text-align:center; padding:8px;">먼저 대리점 제시 목록에 부품을 담아주세요.</div>`;
+        box.innerHTML = `<div style="font-size:var(--text-footnote); color:var(--mp-grey-500); text-align:center; padding:8px;">먼저 대리점 제시 목록에 부품을 담아주세요.</div>`;
         return;
       }
       box.innerHTML = store.cart.map((c, idx) => {
@@ -24,10 +24,10 @@ import { escapeHtmlSafe, formatPartNoDisplay, persistAllStateToStorage } from ".
         return `
           <div class="${done ? 'mpc-scan-row-ver' : 'mpc-scan-row-unver'}">
             <div style="min-width:0; flex:1;">
-              <div style="font-family:monospace; font-size:0.84rem; font-weight:900; color:var(--mp-blue-dark);">${escapeHtmlSafe(info.dispPn)}</div>
-              <div style="font-size:0.75rem; color:var(--mp-grey-700);">${escapeHtmlSafe(info.name)} (${statusMeta})</div>
+              <div style="font-family:monospace; font-size:var(--text-footnote); font-weight:900; color:var(--mp-blue-dark);">${escapeHtmlSafe(info.dispPn)}</div>
+              <div style="font-size:var(--text-footnote); color:var(--mp-grey-700);">${escapeHtmlSafe(info.name)} (${statusMeta})</div>
             </div>
-            <button type="button" class="btn-mp-blue" style="padding:6px 10px; font-size:0.74rem; white-space:nowrap; background:${done ? 'var(--mp-green)' : 'var(--mp-blue)'};" data-action="scanOneCountForItem" data-idx="${idx}">
+            <button type="button" class="btn-mp-blue" style="padding:6px 10px; font-size:var(--text-footnote); white-space:nowrap; background:${done ? 'var(--mp-green)' : 'var(--mp-blue)'};" data-action="scanOneCountForItem" data-idx="${idx}">
               ${done ? "✓ 검수완료" : "+1 스캔 대조"}
             </button>
           </div>
@@ -59,7 +59,7 @@ import { escapeHtmlSafe, formatPartNoDisplay, persistAllStateToStorage } from ".
         if (alertBox) {
           alertBox.style.display = "block";
           alertBox.innerHTML = `
-            <div class="mpc-alert-box mpc-alert-ok" style="font-size:0.8rem; font-weight:800; display:flex; align-items:center; gap:6px;">
+            <div class="mpc-alert-box mpc-alert-ok" style="font-size:var(--text-footnote); font-weight:800; display:flex; align-items:center; gap:6px;">
               ${mpcIcon("check-circle", 15)}
               <span>정품 품번 일치! [${escapeHtmlSafe(formatPartNoDisplay(clean))}] (${item.scannedQty}/${q}개 검수 완료)</span>
             </div>

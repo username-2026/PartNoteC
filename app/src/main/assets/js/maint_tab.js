@@ -203,7 +203,7 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
       wrap.innerHTML = `
         <div class="mpc-km-delta-row">
           <span class="mpc-km-delta-pill ${cls}" style="display:inline-flex; align-items:center; gap:4px;">${iconSvg}<span>${escapeHtmlSafe(text)}</span></span>
-          <span style="font-size:0.76rem; color:var(--text-muted); font-variant-numeric:tabular-nums;">기준 ${info.baseKm.toLocaleString()} km</span>
+          <span style="font-size:var(--text-footnote); color:var(--text-muted); font-variant-numeric:tabular-nums;">기준 ${info.baseKm.toLocaleString()} km</span>
         </div>
       `;
     }
@@ -275,7 +275,7 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
         const grid = document.getElementById("homeSpecsGridBox");
         if (grid) {
           grid.innerHTML = `
-            <div style="grid-column:1 / -1; text-align:center; padding:16px 10px; border-radius:var(--radius-md); background:var(--mpc-tile-bg); border:1px dashed var(--border-strong); font-size:0.78rem; color:var(--mp-grey-500); line-height:1.5;">
+            <div style="grid-column:1 / -1; text-align:center; padding:16px 10px; border-radius:var(--radius-md); background:var(--mpc-tile-bg); border:1px dashed var(--border-strong); font-size:var(--text-footnote); color:var(--mp-grey-500); line-height:1.5;">
               차량을 등록하면 내 차의 주행거리, 타이어 규격·공기압, 엔진·오일 제원을 기록하고 관리할 수 있어요.
             </div>
           `;
@@ -461,7 +461,7 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
 
           <div class="mpc-exp-total-row">
             <span class="mpc-exp-total-val">${ex.total.toLocaleString()}원</span>
-            <span style="font-size:0.74rem; font-weight:700; color:var(--mp-grey-500);">${periodLabel} 합계</span>
+            <span style="font-size:var(--text-footnote); font-weight:700; color:var(--mp-grey-500);">${periodLabel} 합계</span>
           </div>
 
           <div class="mpc-exp-stack-bar">
@@ -558,11 +558,11 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
             <div style="display:flex; align-items:center; gap:12px; min-width:0; flex:1;">
               <div class="home-maint-icon-badge good">${svgSpriteIcon("check", 18)}</div>
               <div style="min-width:0;">
-                <div style="font-size:0.86rem; font-weight:800; color:var(--mp-grey-900);">모든 정비 주기 항목 양호 (${escapeHtmlSafe(activeFuel)})</div>
-                <div style="font-size:0.74rem; color:var(--mp-grey-500); margin-top:1px;">관리 중 ${totalManagedCount}건 · 교체 임박 품목 없음</div>
+                <div style="font-size:var(--text-subhead); font-weight:800; color:var(--mp-grey-900);">모든 정비 주기 항목 양호 (${escapeHtmlSafe(activeFuel)})</div>
+                <div style="font-size:var(--text-footnote); color:var(--mp-grey-500); margin-top:1px;">관리 중 ${totalManagedCount}건 · 교체 임박 품목 없음</div>
               </div>
             </div>
-            <span style="font-size:0.76rem; font-weight:800; color:var(--mp-blue); white-space:nowrap; flex-shrink:0;">정비 탭 ›</span>
+            <span style="font-size:var(--text-footnote); font-weight:800; color:var(--mp-blue); white-space:nowrap; flex-shrink:0;">정비 탭 ›</span>
           </div>
         `;
         return;
@@ -574,15 +574,15 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
             ${renderMaintIconBadge(topItem.def.key, "md", false)}
             <div style="min-width:0;">
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                <span style="font-size:0.86rem; font-weight:800; color:var(--mp-grey-900);">${escapeHtmlSafe(topItem.def.name)}</span>
-                <span class="maint-pct-pill ${topItem.tone}" style="font-size:0.74rem;">${topItem.rawPct}%</span>
+                <span style="font-size:var(--text-subhead); font-weight:800; color:var(--mp-grey-900);">${escapeHtmlSafe(topItem.def.name)}</span>
+                <span class="maint-pct-pill ${topItem.tone}" style="font-size:var(--text-caption);">${topItem.rawPct}%</span>
               </div>
-              <div style="font-size:0.74rem; color:var(--mp-grey-500); margin-top:2px;">
+              <div style="font-size:var(--text-footnote); color:var(--mp-grey-500); margin-top:2px;">
                 ${topItem.elapsedLabel} / ${topItem.cycleLabel}${alerts.length > 1 ? ` · 외 ${alerts.length - 1}건` : ''}
               </div>
             </div>
           </div>
-          <span style="font-size:0.76rem; font-weight:800; color:var(--accent-primary-dark); white-space:nowrap; flex-shrink:0;">확인 ›</span>
+          <span style="font-size:var(--text-footnote); font-weight:800; color:var(--accent-primary-dark); white-space:nowrap; flex-shrink:0;">확인 ›</span>
         </div>
       `;
     }
@@ -609,7 +609,7 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
       const isExpanded = Boolean(store.expandedMaintGroupMap[group.groupKey]);
       const previewNames = evals.map(e => e.def.name).join(" · ");
       const headerStatusHtml = worst
-        ? `<span class="maint-next-tag ${worst.tone}" style="font-size:0.74rem;">${escapeHtmlSafe(worst.nextDueLabel)}</span><span class="maint-pct-pill ${worst.tone}">${worst.rawPct}%</span>`
+        ? `<span class="maint-next-tag ${worst.tone}" style="font-size:var(--text-caption);">${escapeHtmlSafe(worst.nextDueLabel)}</span><span class="maint-pct-pill ${worst.tone}">${worst.rawPct}%</span>`
         : `<span class="maint-need-record-btn" style="pointer-events:none;">기록필요</span>`;
       const headerBarHtml = worst
         ? `<div class="maint-slim-track" style="margin:10px 0 0;"><div class="maint-slim-fill ${worst.tone}" style="width:${worst.barWidth}%;"></div></div>`
@@ -623,13 +623,13 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
                 <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
                   ${renderMaintIconBadge(ev.def.key, "sm", false)}
                   <div style="min-width:0;">
-                    <div class="maint-item-name" style="font-size:0.86rem;">${escapeHtmlSafe(ev.def.name)}</div>
-                    <div style="font-size:0.76rem; color:var(--text-muted); margin-top:1px;">${ev.def.defaultMonths}개월 · ${ev.def.defaultKm.toLocaleString()}km마다</div>
+                    <div class="maint-item-name" style="font-size:var(--text-subhead);">${escapeHtmlSafe(ev.def.name)}</div>
+                    <div style="font-size:var(--text-footnote); color:var(--text-muted); margin-top:1px;">${ev.def.defaultMonths}개월 · ${ev.def.defaultKm.toLocaleString()}km마다</div>
                   </div>
                 </div>
                 <div style="display:flex; gap:8px; flex-shrink:0;">
                   <button type="button" class="maint-need-record-btn" data-action="openMaintEditModal" data-key="${escapeHtmlSafe(ev.def.key)}">기록필요</button>
-                  <button type="button" class="btn-mp-light" style="padding:6px 9px; min-height:36px; font-size:0.76rem; color:var(--text-muted);" data-action="toggleHideMaintItem" data-key="${escapeHtmlSafe(ev.def.key)}">숨김</button>
+                  <button type="button" class="btn-mp-light" style="padding:6px 9px; min-height:36px; font-size:var(--text-footnote); color:var(--text-muted);" data-action="toggleHideMaintItem" data-key="${escapeHtmlSafe(ev.def.key)}">숨김</button>
                 </div>
               </div>
             </div>
@@ -640,11 +640,11 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
             <div class="maint-row-top" style="margin-bottom:6px;">
               <div style="display:flex; align-items:center; gap:8px;" class="maint-row-left">
                 ${renderMaintIconBadge(ev.def.key, "sm", false)}
-                <span class="maint-item-name" style="font-size:0.85rem;">${escapeHtmlSafe(ev.def.name)}</span>
+                <span class="maint-item-name" style="font-size:var(--text-footnote);">${escapeHtmlSafe(ev.def.name)}</span>
               </div>
               <div class="maint-row-right">
-                <span class="maint-next-tag ${ev.tone}" style="font-size:0.74rem;">${escapeHtmlSafe(ev.nextDueLabel)}</span>
-                <span class="maint-pct-pill ${ev.tone}" style="font-size:0.74rem;">${ev.rawPct}%</span>
+                <span class="maint-next-tag ${ev.tone}" style="font-size:var(--text-caption);">${escapeHtmlSafe(ev.nextDueLabel)}</span>
+                <span class="maint-pct-pill ${ev.tone}" style="font-size:var(--text-caption);">${ev.rawPct}%</span>
               </div>
             </div>
             <div class="maint-slim-track" style="margin-bottom:5px;">
@@ -655,9 +655,9 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
               <span class="maint-meta-cycle">최근 ${escapeHtmlSafe(ev.rec.lastDate || "-")} · 주기 ${escapeHtmlSafe(ev.cycleLabel)}</span>
             </div>
             <div style="display:flex; justify-content:flex-end; gap:8px;">
-              <button type="button" class="btn-mp-blue" style="padding:7px 11px; min-height:36px; font-size:0.76rem;" data-action="quickMarkMaintDoneToday" data-key="${escapeHtmlSafe(ev.def.key)}">오늘 완료</button>
-              <button type="button" class="btn-mp-light" style="padding:7px 11px; min-height:36px; font-size:0.76rem;" data-action="openMaintEditModal" data-key="${escapeHtmlSafe(ev.def.key)}">주기·수정</button>
-              <button type="button" class="btn-mp-light" style="padding:7px 10px; min-height:36px; font-size:0.76rem; color:var(--text-muted);" data-action="toggleHideMaintItem" data-key="${escapeHtmlSafe(ev.def.key)}">숨김</button>
+              <button type="button" class="btn-mp-blue" style="padding:7px 11px; min-height:36px; font-size:var(--text-footnote);" data-action="quickMarkMaintDoneToday" data-key="${escapeHtmlSafe(ev.def.key)}">오늘 완료</button>
+              <button type="button" class="btn-mp-light" style="padding:7px 11px; min-height:36px; font-size:var(--text-footnote);" data-action="openMaintEditModal" data-key="${escapeHtmlSafe(ev.def.key)}">주기·수정</button>
+              <button type="button" class="btn-mp-light" style="padding:7px 10px; min-height:36px; font-size:var(--text-footnote); color:var(--text-muted);" data-action="toggleHideMaintItem" data-key="${escapeHtmlSafe(ev.def.key)}">숨김</button>
             </div>
           </div>
         `;
@@ -669,12 +669,12 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
           <div class="maint-acc-header" data-action="toggleMaintGroupAccordion" data-group="${escapeHtmlSafe(group.groupKey)}">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
               <div style="min-width:0; flex:1;">
-                <div style="font-size:0.94rem; font-weight:700; color:var(--mp-grey-900); display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <div style="font-size:var(--text-body); font-weight:700; color:var(--mp-grey-900); display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                   ${renderMaintIconBadge(group.groupKey, "sm", false)}
                   <span class="maint-acc-title-text">${escapeHtmlSafe(group.title)}</span>
-                  <span style="font-size:0.76rem; font-weight:500; color:var(--text-muted);">관리 ${recordedCount}/${evals.length}</span>
+                  <span style="font-size:var(--text-footnote); font-weight:500; color:var(--text-muted);">관리 ${recordedCount}/${evals.length}</span>
                 </div>
-                <div style="font-size:0.74rem; color:var(--mp-grey-500); margin-top:3px; line-height:1.35;">
+                <div style="font-size:var(--text-footnote); color:var(--mp-grey-500); margin-top:3px; line-height:1.35;">
                   ${escapeHtmlSafe(previewNames)}
                 </div>
               </div>
@@ -705,11 +705,11 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
           <div class="maint-acc-header" data-action="toggleMaintGroupAccordion" data-group="GRP_NON_PERIODIC">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div style="min-width:0; flex:1;">
-                <div style="font-size:0.94rem; font-weight:700; color:var(--mp-grey-900); display:flex; align-items:center; gap:6px;">
+                <div style="font-size:var(--text-body); font-weight:700; color:var(--mp-grey-900); display:flex; align-items:center; gap:6px;">
                   ${renderMaintIconBadge("GRP_NON_PERIODIC", "sm", false)}
                   <span class="maint-acc-title-text">교체 주기가 없는 항목 · 기타 정비</span>
                 </div>
-                <div style="font-size:0.74rem; color:var(--mp-grey-500); margin-top:3px;">
+                <div style="font-size:var(--text-footnote); color:var(--mp-grey-500); margin-top:3px;">
                   세차 · 광택/코팅 · 타이어 펑크 · 보증/외장/사고/일반수리
                 </div>
               </div>
@@ -733,15 +733,15 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
                         <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
                           ${renderMaintIconBadge(np.key, "sm", false)}
                           <div style="min-width:0;">
-                            <div class="maint-item-name" style="font-size:0.86rem;">${escapeHtmlSafe(np.name)}</div>
-                            <div style="font-size:0.76rem; color:var(--text-muted); margin-top:1px;">
+                            <div class="maint-item-name" style="font-size:var(--text-subhead);">${escapeHtmlSafe(np.name)}</div>
+                            <div style="font-size:var(--text-footnote); color:var(--text-muted); margin-top:1px;">
                               ${lastLog ? `최근 ${escapeHtmlSafe(lastLog.date)} (${Number(lastLog.km || 0).toLocaleString()}km)` : "아직 기록 없음"}
                             </div>
                           </div>
                         </div>
                         <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
                           <span class="maint-count-pill">${logs.length}회</span>
-                          <button type="button" class="btn-mp-blue" style="padding:7px 11px; min-height:36px; font-size:0.76rem;" data-action="openMaintLogAddModal" data-key="${escapeHtmlSafe(np.key)}" data-np="1">+ 기록</button>
+                          <button type="button" class="btn-mp-blue" style="padding:7px 11px; min-height:36px; font-size:var(--text-footnote);" data-action="openMaintLogAddModal" data-key="${escapeHtmlSafe(np.key)}" data-np="1">+ 기록</button>
                         </div>
                       </div>
                     </div>
@@ -763,7 +763,7 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
               <div class="maint-section-title">숨겨진 정비 항목 (${hiddenItems.length})</div>
             </div>
             ${hiddenItems.length === 0 ? `
-              <div style="text-align:center; padding:18px 8px 20px; font-size:0.78rem; color:var(--mp-grey-500);">숨긴 항목이 없습니다.</div>
+              <div style="text-align:center; padding:18px 8px 20px; font-size:var(--text-footnote); color:var(--mp-grey-500);">숨긴 항목이 없습니다.</div>
             ` : hiddenItems.map(def => `
               <div class="maint-list-row" style="padding:11px 0;">
                 <div class="maint-row-top" style="margin-bottom:0;">
@@ -784,11 +784,11 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
           <div class="maint-acc-header" data-action="toggleMaintGroupAccordion" data-group="GRP_HIDDEN_BOTTOM">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div style="min-width:0; flex:1;">
-                <div style="font-size:0.94rem; font-weight:700; color:var(--mp-grey-900); display:flex; align-items:center; gap:6px;">
+                <div style="font-size:var(--text-body); font-weight:700; color:var(--mp-grey-900); display:flex; align-items:center; gap:6px;">
                   ${renderMaintIconBadge("GRP_NON_PERIODIC", "sm", false)}
                   <span class="maint-acc-title-text">숨겨진 정비 항목</span>
                 </div>
-                <div style="font-size:0.72rem; color:var(--mp-grey-500); margin-top:3px;">
+                <div style="font-size:var(--text-footnote); color:var(--mp-grey-500); margin-top:3px;">
                   숨겨둔 소모품을 펼쳐서 언제든 다시 표시할 수 있어요
                 </div>
               </div>
@@ -808,7 +808,7 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                       <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
                         ${renderMaintIconBadge(def.key, "sm", false)}
-                        <span class="maint-item-name" style="font-size:0.84rem;">${escapeHtmlSafe(def.name)}</span>
+                        <span class="maint-item-name" style="font-size:var(--text-footnote);">${escapeHtmlSafe(def.name)}</span>
                       </div>
                       <button type="button" class="maint-need-record-btn" data-action="toggleHideMaintItem" data-key="${escapeHtmlSafe(def.key)}">다시 표시</button>
                     </div>
@@ -863,7 +863,7 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
                 </div>
               </div>
               <div style="font-size:1.02rem; font-weight:900; color:var(--mp-grey-900); margin-bottom:6px;">아직 등록된 차량이 없어요</div>
-              <div style="font-size:0.8rem; color:var(--mp-grey-500); line-height:1.55; margin-bottom:18px;">
+              <div style="font-size:var(--text-footnote); color:var(--mp-grey-500); line-height:1.55; margin-bottom:18px;">
                 내 차량을 등록하면 연료 타입에 맞는 25종 소모품 주기와<br/>세차·정비 타임라인을 바로 기록하고 관리할 수 있어요.
               </div>
               <button type="button" class="mpc-cta-btn" data-action="openFullPage" data-screen="addcar">+ 내 차량 등록하기</button>
@@ -929,7 +929,7 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
       const accCards = [];
       if (store.maintFilterMode === "ALL" || store.maintFilterMode === "MANAGED" || store.maintFilterMode === "NEEDED") {
         if (groupBundles.length === 0) {
-          outHtml += `<div class="maint-section-block" style="text-align:center; padding:24px 14px; font-size:0.8rem; color:var(--mp-grey-500);">해당 조건에 맞는 정비 항목이 없습니다.</div>`;
+          outHtml += `<div class="maint-section-block" style="text-align:center; padding:24px 14px; font-size:var(--text-footnote); color:var(--mp-grey-500);">해당 조건에 맞는 정비 항목이 없습니다.</div>`;
         } else {
           groupBundles.forEach(b => accCards.push(renderMaintPeriodicGroupHtml(b)));
         }

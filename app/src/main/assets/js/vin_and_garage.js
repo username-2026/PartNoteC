@@ -605,7 +605,7 @@ import { clampKmValue, createUniqueId, escapeHtmlSafe, persistAllStateToStorage 
         });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div style="grid-column:1 / -1; text-align:center; padding:24px 12px; color:var(--text-muted); font-size:0.86rem;">조건에 맞는 차종이 없습니다</div>`;
+        grid.innerHTML = `<div style="grid-column:1 / -1; text-align:center; padding:24px 12px; color:var(--text-muted); font-size:var(--text-subhead);">조건에 맞는 차종이 없습니다</div>`;
         return;
       }
 
@@ -615,7 +615,7 @@ import { clampKmValue, createUniqueId, escapeHtmlSafe, persistAllStateToStorage 
         const displayEndYear = isOngoing ? liveCurrentYear : Math.min(m.endYear, liveCurrentYear);
         return `
           <button type="button" class="model-pick-btn" data-action="selectWizardModel" data-brand="${escapeHtmlSafe(brandName)}" data-idx="${idx}">
-            <div style="font-size:0.88rem; font-weight:700; color:var(--mp-grey-900); line-height:1.3;">${escapeHtmlSafe(m.name)}</div>
+            <div style="font-size:var(--text-subhead); font-weight:700; color:var(--mp-grey-900); line-height:1.3;">${escapeHtmlSafe(m.name)}</div>
             <span class="wizard-model-year-pill">${m.startYear} ~ ${displayEndYear}${isOngoing ? '' : ' (단종)'}</span>
           </button>
         `;
@@ -919,8 +919,8 @@ import { clampKmValue, createUniqueId, escapeHtmlSafe, persistAllStateToStorage 
                 <span class="mpc-empty-car-plus">+</span>
               </span>
             </div>
-            <div style="font-size:0.96rem; font-weight:800; color:var(--mp-grey-900);">등록된 차량이 없습니다</div>
-            <p style="font-size:0.78rem; color:var(--mp-grey-600); margin:6px 0 14px; line-height:1.55;">
+            <div style="font-size:var(--text-body); font-weight:800; color:var(--mp-grey-900);">등록된 차량이 없습니다</div>
+            <p style="font-size:var(--text-footnote); color:var(--mp-grey-600); margin:6px 0 14px; line-height:1.55;">
               오른쪽 위 <strong>+</strong> 버튼이나 아래 버튼을 눌러 내 차량을 추가해 보세요.
             </p>
             <button type="button" class="mpc-cta-btn" style="max-width:240px; margin:0 auto;" data-action="openFullPage" data-screen="addcar">+ 새 차량 추가하기</button>
@@ -938,12 +938,12 @@ import { clampKmValue, createUniqueId, escapeHtmlSafe, persistAllStateToStorage 
                 <div style="margin-bottom:4px;">
                   ${isCurrent ? `<span class="mp-badge-blue">현재 선택됨</span>` : `<span class="mp-badge-grey">터치해서 선택</span>`}
                 </div>
-                <div style="font-size:0.98rem; font-weight:800; color:var(--mp-grey-900);">${escapeHtmlSafe(car.name)}</div>
-                <div style="font-family:monospace; font-size:0.82rem; font-weight:700; color:var(--mp-grey-600); margin-top:3px; font-variant-numeric:tabular-nums;">
+                <div style="font-size:var(--text-body); font-weight:800; color:var(--mp-grey-900);">${escapeHtmlSafe(car.name)}</div>
+                <div style="font-family:monospace; font-size:var(--text-footnote); font-weight:700; color:var(--mp-grey-600); margin-top:3px; font-variant-numeric:tabular-nums;">
                   ${escapeHtmlSafe(car.vin || "차대번호 미입력")}
                 </div>
               </div>
-              <button type="button" class="btn-mp-light" style="padding:7px 11px; font-size:0.74rem; color:var(--mp-red); flex-shrink:0;" data-action="requestDeleteMyCar" data-car-id="${escapeHtmlSafe(car.id)}">
+              <button type="button" class="btn-mp-light" style="padding:7px 11px; font-size:var(--text-footnote); color:var(--mp-red); flex-shrink:0;" data-action="requestDeleteMyCar" data-car-id="${escapeHtmlSafe(car.id)}">
                 삭제
               </button>
             </div>

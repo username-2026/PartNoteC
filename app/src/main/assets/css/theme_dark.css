@@ -209,9 +209,9 @@ html[data-theme="dark"] .maint-need-record-btn {
 html[data-theme="dark"] .preset-pill.active,
 html[data-theme="dark"] .fuel-chip-btn.active,
 html[data-theme="dark"] .maint-filter-pill.active {
-  background: rgba(30, 94, 255, 0.22);
+  background: rgba(30, 94, 255, 0.22) !important;
   border-color: #8AB0FF !important;
-  color: #DCE8FF;
+  color: #DCE8FF !important;
 }
 
 html[data-theme="dark"] .maint-count-pill,

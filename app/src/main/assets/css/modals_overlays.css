@@ -224,7 +224,7 @@
 }
 
 .scanner-stop-prompt-title {
-  font-size: 0.94rem;
+  font-size: var(--text-body);
   font-weight: 800;
   color: var(--text-primary);
   margin-bottom: 12px;
@@ -239,7 +239,7 @@
   flex: 1;
   min-height: 42px;
   padding: 9px 12px;
-  font-size: 0.82rem;
+  font-size: var(--text-footnote);
   font-weight: 700;
   border-radius: var(--radius-md);
 }
@@ -404,7 +404,7 @@
 }
 
 .drawer-section-label {
-  font-size: 0.74rem;
+  font-size: var(--text-caption);
   font-weight: 800;
   color: var(--mp-grey-600);
   letter-spacing: -0.01em;
@@ -505,7 +505,7 @@
 }
 
 .mpc-center-dialog-sub {
-  font-size: 0.86rem;
+  font-size: var(--text-subhead);
   font-weight: 500;
   color: #6B7280;
   line-height: 1.45;
@@ -543,7 +543,7 @@
   border: 1px solid var(--border-default);
   background: var(--surface-subtle);
   color: var(--mp-grey-800);
-  font-size: 0.92rem;
+  font-size: var(--text-subhead);
   font-weight: 900;
   cursor: pointer;
   display: inline-flex;
@@ -564,7 +564,7 @@
   border: 1px solid #DBEAFE;
   background: var(--accent-primary-soft);
   color: var(--accent-primary-dark);
-  font-size: 0.88rem;
+  font-size: var(--text-subhead);
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
@@ -583,7 +583,7 @@
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   text-align: center;
-  font-size: 0.7rem;
+  font-size: var(--text-caption);
   font-weight: 800;
   color: var(--mp-grey-500);
   margin-bottom: 6px;
@@ -601,7 +601,7 @@
   border: none;
   background: transparent;
   color: var(--mp-grey-900);
-  font-size: 0.84rem;
+  font-size: var(--text-footnote);
   font-weight: 700;
   cursor: pointer;
   display: flex;
@@ -673,7 +673,7 @@
   border: 1px solid var(--border-default);
   background: var(--surface-subtle);
   color: var(--mp-grey-800);
-  font-size: 0.84rem;
+  font-size: var(--text-footnote);
   font-weight: 800;
   cursor: pointer;
   text-align: center;

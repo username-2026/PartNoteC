@@ -1370,11 +1370,11 @@ runSuite("12. 중앙 스토어(AppStore) · Dirty-Tab 부분 렌더링 · 모달
   const tabsCss = read("app/src/main/assets/css/tabs.css");
   const darkCss = read("app/src/main/assets/css/theme_dark.css");
   assert(
-    tabsCss.includes(".mpc-vin-summary-bar") && tabsCss.includes("background: transparent;") && tabsCss.includes("font-size: 0.88rem;"),
+    tabsCss.includes(".mpc-vin-summary-bar") && tabsCss.includes("background: transparent;") && tabsCss.includes("font-size: var(--text-subhead);"),
     "tabs.css VIN 해석 바 무테두리·폰트 확대 규칙 누락"
   );
   assert(
-    tabsCss.includes("min-width: 126px;") && tabsCss.includes("font-size: 0.96rem;"),
+    tabsCss.includes("min-width: 126px;") && tabsCss.includes("font-size: var(--text-body);"),
     "tabs.css 확대된 번호판 크기/폰트 규칙 누락"
   );
   assert(
@@ -1421,7 +1421,35 @@ runSuite("12. 중앙 스토어(AppStore) · Dirty-Tab 부분 렌더링 · 모달
     "tokens.css Bento Pulse v3.1 명암비 및 4단계 둥근 반경 토큰 미적용"
   );
   assert(compCssForUi.includes("background: #047857 !important;") && compCssForUi.includes(".vin-clear-btn::after"), "components.css 스캔 초록 버튼 고정색 또는 44px 터치 확장 규칙 누락");
-  assert(baseCssForUi.includes("color: var(--mp-grey-500) !important;") && baseCssForUi.includes(".nav-menu-icon-btn::after"), "base_layout.css 비활성 탭 명암비 또는 상단 메뉴 44px 히트 영역 누락");
+  assert(baseCssForUi.includes("color: var(--mp-grey-500) !important;"), "base_layout.css 비활성 탭 명암비 규칙 누락");
+  // v3.1.19: 안드로이드 48dp 최소 누름 영역 · 본문 이하 글자 크기 4단계 토큰
+  assert(
+    compCssForUi.includes(".nav-menu-icon-btn::after") &&
+    compCssForUi.includes(".pass-btn::after") &&
+    compCssForUi.includes("width: max(100%, 48px);") &&
+    compCssForUi.includes("height: max(100%, 48px);"),
+    "components.css 48dp 최소 누름 영역 공통 규칙 누락"
+  );
+  assert(
+    tokensCss.includes("--text-caption: 0.706rem;") &&
+    tokensCss.includes("--text-footnote: 0.824rem;") &&
+    tokensCss.includes("--text-subhead: 0.882rem;") &&
+    tokensCss.includes("--text-body: 1rem;"),
+    "tokens.css 글자 크기 4단계(12/14/15/17px) 토큰 누락"
+  );
+  {
+    const typeSources = [
+      ...fs.readdirSync(P("app/src/main/assets/css")).map((f) => `app/src/main/assets/css/${f}`),
+      ...fs.readdirSync(P("app/src/main/assets/js")).filter((f) => f.endsWith(".js")).map((f) => `app/src/main/assets/js/${f}`),
+      "app/src/main/assets/index.html"
+    ];
+    const strayRem = [];
+    for (const rel of typeSources) {
+      const src = read(rel);
+      for (const m of src.matchAll(/font-size:\s*(0\.\d+)rem/g)) strayRem.push(`${rel}: ${m[0]}`);
+    }
+    assert.strictEqual(strayRem.length, 0, `본문 이하 글자 크기는 --text-caption/footnote/subhead/body 토큰을 사용해야 합니다: ${strayRem.slice(0, 5).join(", ")}`);
+  }
   assert(!indexHtml.includes('class="counter-bottom-action-grid"'), "대리점 제시 탭 하단 중복 브리핑 버튼이 제거되지 않았습니다.");
   assert(indexHtml.includes("VIN 복사 후 공식 WPC 열기 ↗") && !indexHtml.includes("현대모비스 공식 WPC 바로가기 (외부 브라우저 열기)"), "WPC 탭 버튼 한 줄 문구 또는 중복 바로가기 정리 누락");
 
