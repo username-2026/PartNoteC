@@ -197,9 +197,9 @@ import { decodeVinLive, renderCatalog } from "./vin_and_garage.js";
     ];
 
 
-    export const APP_VERSION_SHORT = "3.1.20";
-    export const APP_VERSION_FULL = "3.1.20 (Build 3120)";
-    export const APP_VERSION_STRING = "3.1.20";
+    export const APP_VERSION_SHORT = "3.1.21";
+    export const APP_VERSION_FULL = "3.1.21 (Build 3121)";
+    export const APP_VERSION_STRING = "3.1.21";
 
     export function getLocalTodayIso(dateObj) {
       const d = dateObj instanceof Date ? dateObj : new Date();
@@ -241,30 +241,47 @@ import { decodeVinLive, renderCatalog } from "./vin_and_garage.js";
 
     let _beepAudioCtx = null;
 
-    export function playBeepSound() {
+    // 바코드 검수 결과별 소리·진동: 결과마다 횟수와 길이를 달리해 화면을 보지 않아도 구분됩니다.
+    //  - ok   (품번 일치)      : 높은 음 1번 + 짧은 진동 1번
+    //  - warn (구형 품번 수령) : 중간 음 2번 + 짧은 진동 2번
+    //  - err  (목록에 없음)    : 낮은 음 1번(길게) + 긴 진동 1번
+    const SCAN_FEEDBACK = {
+      ok:   { tones: [{ hz: 1046.5, at: 0, dur: 0.12 }], vibrate: 40 },
+      warn: { tones: [{ hz: 784, at: 0, dur: 0.09 }, { hz: 784, at: 0.15, dur: 0.09 }], vibrate: [40, 80, 40] },
+      err:  { tones: [{ hz: 330, at: 0, dur: 0.26 }], vibrate: 220 }
+    };
+
+    function vibrateSafe(pattern) {
+      try {
+        if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") navigator.vibrate(pattern);
+      } catch (e) {}
+    }
+
+    export function playScanFeedback(kind = "ok") {
       if (!store.appSettings.scanSound) return;
+      const fx = SCAN_FEEDBACK[kind] || SCAN_FEEDBACK.ok;
+      vibrateSafe(fx.vibrate);
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) {
-          if (navigator.vibrate) navigator.vibrate(80);
-          return;
-        }
+        if (!AudioCtx) return;
         if (!_beepAudioCtx || _beepAudioCtx.state === "closed") {
           _beepAudioCtx = new AudioCtx();
         }
         if (_beepAudioCtx.state === "suspended" && typeof _beepAudioCtx.resume === "function") {
           _beepAudioCtx.resume().catch(() => {});
         }
-        const osc = _beepAudioCtx.createOscillator();
-        const gain = _beepAudioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(1046.5, _beepAudioCtx.currentTime);
-        gain.gain.setValueAtTime(0.12, _beepAudioCtx.currentTime);
-        osc.connect(gain);
-        gain.connect(_beepAudioCtx.destination);
-        osc.start();
-        osc.stop(_beepAudioCtx.currentTime + 0.12);
-        if (navigator.vibrate) navigator.vibrate(80);
+        const t0 = _beepAudioCtx.currentTime;
+        fx.tones.forEach(tone => {
+          const osc = _beepAudioCtx.createOscillator();
+          const gain = _beepAudioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(tone.hz, t0 + tone.at);
+          gain.gain.setValueAtTime(0.12, t0 + tone.at);
+          osc.connect(gain);
+          gain.connect(_beepAudioCtx.destination);
+          osc.start(t0 + tone.at);
+          osc.stop(t0 + tone.at + tone.dur);
+        });
       } catch (e) {}
     }
 

@@ -10,7 +10,7 @@
 | 항목 | 값 |
 |---|---|
 | **앱 이름** | 파츠노트 (PartsNote · 패키지 `com.cosmo.partsnote`) |
-| **현재 버전** | `v3.1.20` (`versionCode = 3120`, `versionName = "3.1.20"`) |
+| **현재 버전** | `v3.1.21` (`versionCode = 3121`, `versionName = "3.1.21"`) |
 | **패키지명 (`applicationId`)** | `com.cosmo.partsnote` |
 | **아키텍처** | Android Native Kotlin (`WebView` + `WebViewAssetLoader` + `WorkManager`) + 모듈형 HTML/CSS/JS |
 | **Android SDK** | `compileSdk = 35`, `minSdk = 26`, `targetSdk = 35` |
@@ -127,6 +127,12 @@
 
 ## 4. 완료된 작업 이력 (Release History)
 
+- **`v3.1.21` (Build 3121)**
+  - **바코드 검수 결과 · 차량 등록 단계 · 라이트↔다크 전환 애니메이션 추가 & 정비 그룹 펼침 첫 항목 여백 수정**:
+    - 바코드 검수 결과(`scanner.js`, `core_store.js`, `components.css`, `tokens.css`, `modals_shell.js`): 결과 상자를 스캔마다 새로 그려 0.3초 1회 강조(일치 `scanResultPop` 살짝 튀어나옴 · 구형 품번/목록 불일치 `scanResultShake` 좌우 흔들림 + `::after` 테두리 빛남, `transform`·`opacity`만 사용). `playBeepSound()`를 `playScanFeedback(kind)`로 바꿔 결과별 소리·진동을 구분(일치 높은 음 1번 + 40ms · 구형 품번 중간 음 2번 + `[40,80,40]` · 목록 불일치 낮은 음 길게 + 220ms, 기존에는 불일치 시 무음·무진동). `#barcodeMismatchAlertBox`에 `role="status"` `aria-live="polite"`를 추가해 TalkBack이 결과를 읽도록 함.
+    - 차량 등록 단계(`vin_and_garage.js`, `tabs.css`, `tokens.css`): `goAddCarWizardStep`에서 새 단계만 0.28초 옆에서 들어오게(다음 `wiz-step-enter-fwd` 오른쪽 24px · 이전 `wiz-step-enter-back` 왼쪽 24px), 끝나면 클래스 제거(안쪽 요소의 `animationend`는 무시). 카드 밖으로 비치지 않게 `#fpScreenAddCar .add-car-form-card`에 `overflow-x: clip`.
+    - 라이트↔다크(`drawer_settings.js`, `theme_dark.css`): 앱 시작 때 첫 적용을 뺀 실제 테마 변경(설정 · 앱을 보는 중 시스템 다크모드 변경 · 백업 복원)을 `document.startViewTransition` 0.36초 겹침 전환으로 처리(미지원 WebView는 즉시 전환). 네이티브 상태바·내비게이션바(`setSystemBarsDarkMode`)는 전환 중간(`THEME_FADE_MS / 2`)에 바꿔 화면과 어긋나 보이는 시간을 줄이고, 전환 중 다른 경로의 재적용은 적용할 테마만 갱신(`_themeFadeTarget`).
+    - 정비 그룹 펼침 여백(`tabs.css`): 뒤쪽 `.maint-subitems-wrap { padding: 0 9px 9px !important }`가 앞쪽 `padding-top: 12px`를 덮어써 펼친 첫 정비 항목이 헤더 아래 구분선에 0px로 붙어 있었음 → `padding: 12px 9px 9px`. (v3.1.19 리뷰에서 "실제 12px, 측정 오류"로 본 것은 덮어쓰기 전 규칙 값을 본 잘못된 판단이었음.)
 - **`v3.1.20` (Build 3120)**
   - **내 정비 세트 [모두 펼치기 / 모두 접기] 버튼 배치·동작 정리 & 세트 검색 즉시 반영**:
     - 원인: 헤더 오른쪽에 알약 버튼 3개([모두 펼치기]·[불러오기]·[+ 새 세트])를 한 줄에 넣어 360px에서 1+2, 412px에서 2+1로 들쭉날쭉 줄바꿈되고 높이(30px · 34px)가 달랐음. 버튼 글자는 검색 결과 세트 기준, 동작은 차량 전체 세트 기준이라 검색 중 "모두 접기"를 누르면 오히려 펼쳐지는 경우가 있었음.

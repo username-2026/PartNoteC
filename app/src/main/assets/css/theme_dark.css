@@ -1,5 +1,14 @@
 /* 파츠노트 다크모드 (html[data-theme="dark"]) 3계층 시맨틱 토큰 & 선별 오버라이드 */
 
+/* 라이트↔다크 전환: 이전 화면과 새 화면을 0.36초 동안 겹치며 바꿉니다.
+   (View Transitions API, drawer_settings.js THEME_FADE_MS와 같은 값)
+   움직임 줄이기 설정에서도 위치 이동 없는 겹침이라 그대로 둡니다. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.36s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 html[data-theme="dark"] {
   color-scheme: dark;
   --surface-canvas: #0B0D12;

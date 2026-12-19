@@ -1488,6 +1488,32 @@ textarea {
   color: #BE123C;
 }
 
+/* 바코드 검수 결과 박스: 스캔할 때마다 상자를 새로 그려 0.3초 강조가 매번 다시 재생됩니다 */
+.scan-result-pop,
+.scan-result-shake {
+  position: relative;
+}
+
+.scan-result-pop {
+  animation: scanResultPop 0.3s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.scan-result-shake {
+  animation: scanResultShake 0.32s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.scan-result-pop::after,
+.scan-result-shake::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 3px currentColor;
+  opacity: 0;
+  pointer-events: none;
+  animation: scanResultRing 0.3s ease-out;
+}
+
 .mpc-supersession-hint-row {
   margin-top: 8px;
   padding: 8px 10px;

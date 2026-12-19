@@ -31,3 +31,4 @@
 - WCAG AA(본문 4.5:1), 터치 48dp · 버튼 간격 8px 이상, 글자 12/14/15/17px 4단계 토큰, `prefers-reduced-motion` 대응.
 - 비표준 픽셀 `border-radius` 금지(반드시 `var(--radius-*)`).
 - `backdrop-filter` 블러·무한 셰이머 금지(120Hz 유지).
+- 움직임은 한 번만 재생하고 `transform`·`opacity`만 움직입니다: 바코드 검수 결과 0.3초 강조(일치 `scanResultPop` · 경고/불일치 `scanResultShake` + 테두리 빛남), 차량 등록 단계 0.28초 옆 밀림(다음 오른쪽 · 이전 왼쪽), 라이트↔다크 0.36초 겹침 전환(View Transitions).

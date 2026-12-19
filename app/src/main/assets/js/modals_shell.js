@@ -103,7 +103,7 @@ export function mountAppModalsShell() {
           <input id="barcodeManualInput" data-kb-scroll="1" class="mp-search-input" style="background:var(--mp-grey-100); font-family:monospace; text-transform:uppercase;" placeholder="바코드 품번 입력 (하이픈 없이 입력)" />
           <button class="btn-mp-blue" data-action="scanManualBarcodeInput">스캔 인식</button>
         </div>
-        <div id="barcodeMismatchAlertBox" style="display:none; margin-bottom:12px;"></div>
+        <div id="barcodeMismatchAlertBox" role="status" aria-live="polite" style="display:none; margin-bottom:12px;"></div>
         <div style="background:var(--mp-grey-50); border-radius:16px; padding:13px;">
           <div style="font-size:var(--text-footnote); font-weight:800; color:var(--mp-grey-700); margin-bottom:8px;">수량별 바코드 스캔 테스트 (설정한 구매 수량만큼 모두 스캔해야 완료됩니다)</div>
           <div id="barcodeQuickTestList" style="display:flex; flex-direction:column; gap:7px;"></div>

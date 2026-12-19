@@ -564,11 +564,13 @@ import { clampKmValue, createUniqueId, escapeHtmlSafe, persistAllStateToStorage 
         showToast("먼저 연식을 선택해 주세요");
         return;
       }
+      const prevStep = addCarWizardState.step;
       addCarWizardState.step = stepNum;
       [1, 2, 3, 4].forEach(n => {
         const el = document.getElementById("addCarStep" + n);
         const pill = document.getElementById("wizPill" + n);
         if (el) el.style.display = (n === stepNum) ? "flex" : "none";
+        if (el && el.classList) el.classList.remove("wiz-step-enter-fwd", "wiz-step-enter-back");
         if (pill) {
           pill.classList.remove("active", "done");
           if (n === stepNum) pill.classList.add("active");
@@ -585,6 +587,23 @@ import { clampKmValue, createUniqueId, escapeHtmlSafe, persistAllStateToStorage 
       if (chip) chip.textContent = labels[stepNum] || "";
       const fill = document.getElementById("addCarWizardProgressFill");
       if (fill) fill.style.width = `${stepNum * 25}%`;
+      if (prevStep !== stepNum) playWizardStepEnter(stepNum, stepNum > prevStep ? "fwd" : "back");
+    }
+
+    // 단계가 바뀔 때 새 단계만 옆에서 밀려 들어옵니다(다음: 오른쪽, 이전: 왼쪽).
+    // 화면이 바뀌는 중에 다시 누르면 클래스를 지웠다 붙여 처음부터 다시 재생합니다.
+    function playWizardStepEnter(stepNum, dir) {
+      const el = document.getElementById("addCarStep" + stepNum);
+      if (!el || !el.classList || typeof el.getBoundingClientRect !== "function") return;
+      const cls = dir === "fwd" ? "wiz-step-enter-fwd" : "wiz-step-enter-back";
+      void el.offsetWidth;
+      el.classList.add(cls);
+      const onEnd = (e) => {
+        if (e.target !== el) return; // 안쪽 요소의 애니메이션 종료는 무시
+        el.classList.remove("wiz-step-enter-fwd", "wiz-step-enter-back");
+        el.removeEventListener("animationend", onEnd);
+      };
+      el.addEventListener("animationend", onEnd);
     }
 
     export function renderWizardModelGrid(brandName, keyword = "", segFilter = addCarWizardState.seg || "ALL") {

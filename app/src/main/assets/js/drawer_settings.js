@@ -146,25 +146,92 @@ import { renderSavedCarsList } from "./vin_and_garage.js";
     }
 
     let _lastAppliedNativeDarkMode = null;
+    let _nativeBarsSyncTimer = null;
 
-    export function applyAppThemeMode() {
+    // 라이트↔다크 전환 시 화면 전체가 겹치며 바뀌는 시간(styles: ::view-transition-*(root))
+    const THEME_FADE_MS = 360;
+
+    function syncNativeSystemBars(isDark) {
+      // 상태가 실제로 바뀐 경우에만 네이티브 시스템바(enableEdgeToEdge) 브리지 호출
+      if (_lastAppliedNativeDarkMode === isDark) return;
+      _lastAppliedNativeDarkMode = isDark;
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.setSystemBarsDarkMode === "function") {
+          window.AndroidBridge.setSystemBarsDarkMode(isDark);
+        }
+      } catch (e) {}
+    }
+
+    // 겹침 전환이 화면을 찍고 있는 동안 적용할 테마(전환 콜백이 실행되면 null)
+    let _themeFadeTarget = null;
+    // 앱 시작 때 처음 적용하는 테마는 겹침 전환 없이 바로 적용
+    let _themeAppliedOnce = false;
+
+    function currentThemeIsDark() {
+      return document.documentElement.getAttribute("data-theme") === "dark";
+    }
+
+    // 테마가 실제로 바뀌면(설정 변경 · 앱을 보는 중 시스템 다크모드 변경 · 백업 복원) 화면을 겹치며 바꿉니다.
+    // 앱 시작 때의 첫 적용과 options.animate === false 는 바로 적용합니다.
+    export function applyAppThemeMode(options = {}) {
+      const wantFade = _themeAppliedOnce && !(options && options.animate === false);
+      _themeAppliedOnce = true;
       const mode = (store.appSettings && store.appSettings.themeMode) || "system";
       const isDark = resolveEffectiveDarkTheme(mode);
-      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+      const root = document.documentElement;
+      const nextTheme = isDark ? "dark" : "light";
 
       document.querySelectorAll("#settingsThemeSeg .mpc-theme-seg-btn").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-theme-mode") === mode);
       });
 
-      // 상태가 실제로 바뀐 경우에만 네이티브 시스템바(enableEdgeToEdge) 브리지 호출
-      if (_lastAppliedNativeDarkMode !== isDark) {
-        _lastAppliedNativeDarkMode = isDark;
-        try {
-          if (window.AndroidBridge && typeof window.AndroidBridge.setSystemBarsDarkMode === "function") {
-            window.AndroidBridge.setSystemBarsDarkMode(isDark);
-          }
-        } catch (e) {}
+      if (_themeFadeTarget) {
+        // 이미 겹침 전환이 시작됐으면 적용할 테마만 최신 값으로 바꿉니다(전환 콜백이 적용).
+        _themeFadeTarget = nextTheme;
+        return;
       }
+
+      const changed = root.getAttribute("data-theme") !== nextTheme;
+      const canFade = wantFade && changed &&
+        typeof document.startViewTransition === "function" &&
+        document.visibilityState !== "hidden";
+
+      // 테마가 그대로면(화면 갱신 등) 진행 중인 시스템바 예약을 건드리지 않습니다.
+      if (!changed && _nativeBarsSyncTimer) return;
+      if (_nativeBarsSyncTimer) {
+        clearTimeout(_nativeBarsSyncTimer);
+        _nativeBarsSyncTimer = null;
+      }
+
+      if (!canFade) {
+        root.setAttribute("data-theme", nextTheme);
+        syncNativeSystemBars(isDark);
+        return;
+      }
+
+      _themeFadeTarget = nextTheme;
+      const applyPendingTheme = () => {
+        if (!_themeFadeTarget) return;
+        root.setAttribute("data-theme", _themeFadeTarget);
+        _themeFadeTarget = null;
+      };
+      let vt = null;
+      try {
+        vt = document.startViewTransition(applyPendingTheme);
+      } catch (e) {
+        applyPendingTheme();
+        syncNativeSystemBars(currentThemeIsDark());
+        return;
+      }
+      // 콜백이 실패해도 테마가 멈추지 않도록 한 번 더 확인합니다.
+      Promise.resolve(vt.updateCallbackDone).catch(() => {}).then(applyPendingTheme);
+      // 안드로이드 상단·하단 시스템바는 겹침 전환의 중간에 바꿔 화면과 어긋나 보이는 시간을 줄입니다.
+      Promise.resolve(vt.ready).then(() => {
+        _nativeBarsSyncTimer = setTimeout(() => {
+          _nativeBarsSyncTimer = null;
+          syncNativeSystemBars(currentThemeIsDark());
+        }, THEME_FADE_MS / 2);
+      }, () => syncNativeSystemBars(currentThemeIsDark()));
     }
 
     export function setAppThemeMode(mode) {

@@ -29,6 +29,18 @@ export function getNoticeArchiveHtml() {
   return `
 <div class="mp-part-card" style="margin-bottom:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="mp-badge-blue">v3.1.20</span>
+            <span style="font-size:var(--text-footnote); color:var(--mp-grey-500);">2026.12.19</span>
+          </div>
+          <h3 style="font-size:var(--text-body); font-weight:700; margin-bottom:6px;">내 정비 세트 [모두 펼치기] 버튼을 정리했어요</h3>
+          <p style="font-size:var(--text-footnote); color:var(--mp-grey-700); line-height:1.55;">
+            • <strong>깔끔한 자리</strong>: 세트가 2개 이상일 때 보이는 [모두 펼치기]를 [불러오기]·[+ 새 세트] 아래 오른쪽 줄로 옮겼어요. 버튼 세 개가 들쭉날쭉 줄바꿈되거나 높이가 달라 보이던 문제가 사라졌어요.<br/>
+            • <strong>정확한 동작</strong>: 버튼 글자(모두 펼치기 / 모두 접기)와 실제 동작이 항상 같은 세트를 기준으로 맞춰져요. 화살표가 펼침 상태에 따라 위아래로 돌아가요.<br/>
+            • <strong>바로 되는 검색</strong>: 세트 검색창에 글자를 입력하면 바로 해당 세트만 걸러져 보여요. 검색 중에는 결과 세트가 모두 펼쳐져 있어 [모두 펼치기]를 숨겨요.
+          </p>
+        </div>
+<div class="mp-part-card" style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <span class="mp-badge-blue">v3.1.19</span>
             <span style="font-size:var(--text-footnote); color:var(--mp-grey-500);">2026.12.19</span>
           </div>

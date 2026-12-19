@@ -886,6 +886,16 @@
   flex-direction: column;
   padding: 20px 18px 22px !important;
   margin-bottom: 0;
+  overflow-x: clip; /* 단계가 옆에서 들어올 때 카드 밖으로 비치지 않게 */
+}
+
+/* 차량 등록 단계 전환(0.28초): 다음 단계는 오른쪽에서, 이전 단계는 왼쪽에서 */
+.wiz-step-enter-fwd {
+  animation: wizStepInFromRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wiz-step-enter-back {
+  animation: wizStepInFromLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .wizard-progress-track {
@@ -2701,7 +2711,8 @@
 }
 
 .maint-subitems-wrap {
-  padding: 0 9px 9px !important;
+  /* 위 12px: 펼쳤을 때 첫 정비 항목이 헤더 아래 구분선에 붙지 않도록 */
+  padding: 12px 9px 9px !important;
   gap: 6px;
 }
 
