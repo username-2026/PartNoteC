@@ -649,7 +649,10 @@
 .maint-progress-fill-anim::after {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.32) 50%, rgba(255,255,255,0) 100%);
   transform: translateX(-100%);
 }
@@ -843,6 +846,11 @@
 .home-maint-icon-badge.soon {
   background: var(--accent-warning-soft);
   color: var(--accent-warning);
+}
+
+.home-maint-icon-badge.neutral {
+  background: var(--mp-grey-100);
+  color: var(--mp-grey-600);
 }
 
 .model-pick-grid {
@@ -1833,7 +1841,10 @@
 
 .mpc-ring-center {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3555,7 +3566,10 @@
 .mpc-cart-select-check::after {
   content: "";
   position: absolute;
-  inset: -10px;
+  top: -10px;
+  right: -10px;
+  bottom: -10px;
+  left: -10px;
 }
 
 .mpc-cart-select-check.checked {

@@ -9,6 +9,7 @@ import android.net.Uri
 import android.provider.Settings
 import android.view.View
 import android.webkit.PermissionRequest
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -155,6 +156,22 @@ class CameraPermissionCoordinator(
 }
 
 /**
+ * WebView 렌더러 프로세스 종료 시 화면 복구 허용 정책 (60초 안에 2번까지 복구, 3번째는 종료)
+ */
+object RendererRecoveryPolicy {
+    internal const val WINDOW_MS = 60_000L
+    internal const val MAX_RECOVERIES_IN_WINDOW = 2
+
+    internal fun registerAndShouldRecover(history: ArrayDeque<Long>, nowMs: Long): Boolean {
+        while (history.isNotEmpty() && nowMs - history.first() > WINDOW_MS) {
+            history.removeFirst()
+        }
+        history.addLast(nowMs)
+        return history.size <= MAX_RECOVERIES_IN_WINDOW
+    }
+}
+
+/**
  * WebView 보안 설정, WebViewAssetLoader, WebViewClient / WebChromeClient 조립 전담
  */
 object WebViewConfigurator {
@@ -168,7 +185,8 @@ object WebViewConfigurator {
         bridge: WebAppBridge,
         documentCoordinator: NativeDocumentCoordinator,
         cameraPermissionCoordinator: CameraPermissionCoordinator,
-        onFirstPageFinished: () -> Unit
+        onFirstPageFinished: () -> Unit,
+        onRendererGone: (WebView, RenderProcessGoneDetail) -> Boolean
     ) {
         val assetLoader = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(activity))
@@ -217,6 +235,11 @@ object WebViewConfigurator {
                 super.onPageFinished(view, url)
                 onFirstPageFinished()
             }
+
+            override fun onRenderProcessGone(
+                view: WebView,
+                detail: RenderProcessGoneDetail
+            ): Boolean = onRendererGone(view, detail)
         }
 
         webView.webChromeClient = object : WebChromeClient() {

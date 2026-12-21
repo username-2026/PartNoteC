@@ -550,24 +550,26 @@ export function mountAppModalsShell() {
     // 15. 차량 등록 직후 주행거리·알림 초기 설정 모달
     `<div class="modal-backdrop mpc-center-popup-backdrop" id="postAddCarSetupModal" data-action="finishPostAddCarSetup" data-allow="0" data-self-only="1">
       <div class="mpc-center-popup-card" role="dialog" aria-modal="true">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-shrink:0;">
           <span class="mp-badge-blue">차량 등록 완료 · 초기 설정</span>
           <button type="button" class="btn-mp-light" style="padding:5px 9px; font-size:var(--text-footnote);" data-action="finishPostAddCarSetup" data-allow="0">건너뛰기</button>
         </div>
-        <h3 id="postAddCarModalTitle" style="font-size:1.05rem; font-weight:900; color:var(--mp-grey-900); margin-bottom:6px; line-height:1.35;">내 차량이 등록되었어요!</h3>
-        <p style="font-size:var(--text-footnote); color:var(--mp-grey-500); line-height:1.5; margin-bottom:14px;">현재 주행거리와 정비 알림을 설정해 두시면 소모품 교체 시기를 자동으로 챙겨드려요.</p>
-        <div class="form-field-group" style="margin-bottom:14px;">
-          <label class="form-field-label" for="postAddCarKmInput">현재 주행거리 (km · 선택)</label>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <input type="number" id="postAddCarKmInput" class="form-field-input" inputmode="numeric" placeholder="예: 85000" style="font-size:1rem; font-weight:800; font-variant-numeric:tabular-nums;" />
-            <span style="font-size:var(--text-subhead); font-weight:800; color:var(--mp-grey-600); flex-shrink:0;">km</span>
+        <div class="mpc-center-popup-body">
+          <h3 id="postAddCarModalTitle" style="font-size:1.05rem; font-weight:900; color:var(--mp-grey-900); margin-bottom:6px; line-height:1.35;">내 차량이 등록되었어요!</h3>
+          <p style="font-size:var(--text-footnote); color:var(--mp-grey-500); line-height:1.5; margin-bottom:14px;">현재 주행거리와 정비 알림을 설정해 두시면 소모품 교체 시기를 자동으로 챙겨드려요.</p>
+          <div class="form-field-group" style="margin-bottom:14px;">
+            <label class="form-field-label" for="postAddCarKmInput">현재 주행거리 (km · 선택)</label>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <input type="number" id="postAddCarKmInput" class="form-field-input" inputmode="numeric" placeholder="예: 85000" style="font-size:1rem; font-weight:800; font-variant-numeric:tabular-nums;" />
+              <span style="font-size:var(--text-subhead); font-weight:800; color:var(--mp-grey-600); flex-shrink:0;">km</span>
+            </div>
+          </div>
+          <div style="padding:12px 13px; border-radius:14px; background:var(--mpc-tile-bg, #F4F7FB); border:1px solid var(--mpc-border, rgba(15,23,42,0.08));">
+            <div style="font-size:var(--text-footnote); font-weight:800; color:var(--mp-grey-900); margin-bottom:4px; display:flex; align-items:center; gap:5px;">${mpcIcon("bell", 14, "color:var(--mpc-cobalt-600);")}<span>정비 필요항목 · 주간 주행거리 알림</span></div>
+            <div style="font-size:var(--text-footnote); color:var(--mp-grey-500); line-height:1.45;">알림을 허용하시면 소모품 교체 임박(소모율 90%) 시기와 주간 주행거리 입력 시점을 푸시 알림으로 알려드려요.</div>
           </div>
         </div>
-        <div style="padding:12px 13px; border-radius:14px; background:var(--mpc-tile-bg, #F4F7FB); border:1px solid var(--mpc-border, rgba(15,23,42,0.08)); margin-bottom:16px;">
-          <div style="font-size:var(--text-footnote); font-weight:800; color:var(--mp-grey-900); margin-bottom:4px; display:flex; align-items:center; gap:5px;">${mpcIcon("bell", 14, "color:var(--mpc-cobalt-600);")}<span>정비 필요항목 · 주간 주행거리 알림</span></div>
-          <div style="font-size:var(--text-footnote); color:var(--mp-grey-500); line-height:1.45;">알림을 허용하시면 소모품 교체 임박(소모율 90%) 시기와 주간 주행거리 입력 시점을 푸시 알림으로 알려드려요.</div>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="mpc-center-popup-footer">
           <button type="button" class="mpc-cta-btn" style="margin-top:0;" data-action="finishPostAddCarSetup" data-allow="1">알림 허용하고 시작하기</button>
           <button type="button" class="btn-mp-light" style="width:100%; padding:12px; font-size:var(--text-footnote); font-weight:800;" data-action="finishPostAddCarSetup" data-allow="0">알림 없이 주행거리만 저장</button>
         </div>

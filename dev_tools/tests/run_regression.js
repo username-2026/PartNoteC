@@ -120,6 +120,8 @@ runSuite("1. 웹 에셋(ES Modules 그래프 · CSS 레이어) 정적 링커 및
   assert.deepStrictEqual(diskCss, [...localCssLinks].sort(), "index.html <link> 목록과 assets/css 파일 불일치");
   assert.strictEqual(totalRootBlocks, 1, `단일 :root 토큰 통합 위반 (현재 ${totalRootBlocks}개)`);
   assert(/@media\s*\(\s*min-width:\s*600px\s*\)/.test(combinedCss), "폴더블/태블릿 600px+ 반응형 규칙 누락");
+  const insetShorthand = combinedCss.match(/(^|[;{\s])inset\s*:/g) || [];
+  assert.strictEqual(insetShorthand.length, 0, `구형 WebView(Chromium 86 이하) 미지원 inset 단축 속성 ${insetShorthand.length}건: top/right/bottom/left로 풀어 써야 합니다.`);
 
   // Node 18 호환 ES Module package.json 존재 & assets/js 미연결 고아 모듈 0건 & 전 파일 node --check 검증
   const appPkgRaw = read("app/package.json");
@@ -198,6 +200,7 @@ runSuite("3. 안드로이드 매니페스트 · CSP('unsafe-inline' 제거) · W
   assert(webCfg.includes("allowFileAccess = false"), "WebView allowFileAccess=false 누락");
   assert(webCfg.includes("MIXED_CONTENT_NEVER_ALLOW"), "WebView MIXED_CONTENT_NEVER_ALLOW 누락");
   assert(webCfg.includes("appassets.androidplatform.net"), "WebViewAssetLoader 가상 HTTPS 호스트 누락");
+  assert(webCfg.includes("override fun onRenderProcessGone"), "WebView 렌더러 종료(onRenderProcessGone) 복구 처리 누락");
 
   const mainKt = read("app/src/main/java/com/cosmo/partsnote/MainActivity.kt");
   assert(mainKt.includes("WindowInsetsCompat"), "Edge-to-Edge WindowInsetsCompat 누락");

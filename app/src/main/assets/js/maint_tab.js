@@ -208,11 +208,17 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
       `;
     }
 
+    const NO_CAR_TOAST = "먼저 차량을 등록해 주세요";
+
     export function saveHomeKmValue() {
       const car = getActiveCarObj();
-      if (!car) return;
       const inp = document.getElementById("homeCurrentKmInput");
       const rawVal = parseInt(inp ? inp.value : "0", 10);
+      if (!car) {
+        store.pendingHomeKm = (!isNaN(rawVal) && rawVal > 0) ? clampKmValue(rawVal) : 0;
+        showToast(NO_CAR_TOAST);
+        return;
+      }
       if (isNaN(rawVal) || rawVal < 0) {
         showToast("올바른 주행거리(km)를 입력해 주세요");
         return;
@@ -233,7 +239,10 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
 
     export function addQuickKm(deltaKm) {
       const car = getActiveCarObj();
-      if (!car) return;
+      if (!car) {
+        showToast(NO_CAR_TOAST);
+        return;
+      }
       ensureCarMaintAndSpecs(car);
       const nextKm = clampKmValue((Number(car.currentKm) || 0) + Number(deltaKm || 0));
       const deltaBeforeSave = computeKmMonthDelta(car, nextKm);
@@ -251,7 +260,10 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
 
     export function saveHomeTireSpec() {
       const car = getActiveCarObj();
-      if (!car) return;
+      if (!car) {
+        showToast(NO_CAR_TOAST);
+        return;
+      }
       const sizeInp = document.getElementById("homeTireSizeInput");
       const psiInp = document.getElementById("homeTirePsiInput");
       if (sizeInp) car.tireSize = sizeInp.value.trim();
@@ -545,7 +557,7 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
 
 
     // 홈 상단 교체 임박 알림 배너 렌더링
-    export function renderHomeMaintAlertBanner(car, alerts, activeFuel, totalManagedCount) {
+    export function renderHomeMaintAlertBanner(car, alerts, activeFuel, totalManagedCount, totalNeededCount = 0) {
       const homeAlertBox = document.getElementById("homeMaintAlertContainer");
       if (!homeAlertBox) return;
       if (!car) {
@@ -553,13 +565,25 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
         return;
       }
       if (alerts.length === 0) {
+        const fuelText = escapeHtmlSafe(activeFuel);
+        let badgeHtml = `<div class="home-maint-icon-badge good">${svgSpriteIcon("check", 18)}</div>`;
+        let titleText = `모든 정비 주기 항목 양호 (${fuelText})`;
+        let subText = `관리 중 ${totalManagedCount}건 · 교체 임박 품목 없음`;
+        if (totalManagedCount === 0) {
+          badgeHtml = `<div class="home-maint-icon-badge neutral">${mpcIcon("clipboard-list", 18)}</div>`;
+          titleText = "정비 기록을 등록해 주세요";
+          subText = `${fuelText} · 기록 필요 ${totalNeededCount}건`;
+        } else if (totalNeededCount > 0) {
+          titleText = `관리 중 ${totalManagedCount}건 모두 양호 (${fuelText})`;
+          subText = `기록 필요 ${totalNeededCount}건 · 교체 임박 품목 없음`;
+        }
         homeAlertBox.innerHTML = `
           <div class="home-maint-unified-card" data-action="switchTab" data-tab="maint">
             <div style="display:flex; align-items:center; gap:12px; min-width:0; flex:1;">
-              <div class="home-maint-icon-badge good">${svgSpriteIcon("check", 18)}</div>
+              ${badgeHtml}
               <div style="min-width:0;">
-                <div style="font-size:var(--text-subhead); font-weight:800; color:var(--mp-grey-900);">모든 정비 주기 항목 양호 (${escapeHtmlSafe(activeFuel)})</div>
-                <div style="font-size:var(--text-footnote); color:var(--mp-grey-500); margin-top:1px;">관리 중 ${totalManagedCount}건 · 교체 임박 품목 없음</div>
+                <div style="font-size:var(--text-subhead); font-weight:800; color:var(--mp-grey-900);">${titleText}</div>
+                <div style="font-size:var(--text-footnote); color:var(--mp-grey-500); margin-top:1px;">${subText}</div>
               </div>
             </div>
             <span style="font-size:var(--text-footnote); font-weight:800; color:var(--mp-blue); white-space:nowrap; flex-shrink:0;">정비 탭 ›</span>
@@ -823,7 +847,7 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
         .flatMap(g => g.items.filter(it => it.fuels.includes(activeFuel) && !hiddenSet.has(it.key)).map(it => computeMaintItemEval(car, it)));
       const totalManaged = allVisibleEvals.filter(e => e.recorded);
       const alerts = totalManaged.filter(x => x.tone === "urgent" || x.tone === "soon").sort((a, b) => b.effectiveRatio - a.effectiveRatio);
-      renderHomeMaintAlertBanner(car, alerts, activeFuel, totalManaged.length);
+      renderHomeMaintAlertBanner(car, alerts, activeFuel, totalManaged.length, allVisibleEvals.length - totalManaged.length);
       syncMaintAlertsToAndroidNative(car, alerts);
     }
 
@@ -899,7 +923,7 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
       const totalNeeded = allVisibleEvals.filter(e => !e.recorded);
       const alerts = totalManaged.filter(x => x.tone === "urgent" || x.tone === "soon").sort((a, b) => b.effectiveRatio - a.effectiveRatio);
 
-      renderHomeMaintAlertBanner(car, alerts, activeFuel, totalManaged.length);
+      renderHomeMaintAlertBanner(car, alerts, activeFuel, totalManaged.length, totalNeeded.length);
       const maintCarBadge = document.getElementById("maintCarNameBadge");
       if (maintCarBadge) maintCarBadge.textContent = `${car.name} · ${activeFuel}`;
       const maintKmLabel = document.getElementById("maintCurrentKmLabel");

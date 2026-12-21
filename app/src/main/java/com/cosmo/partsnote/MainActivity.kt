@@ -10,10 +10,13 @@ import android.content.res.Configuration
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.provider.Settings
+import android.util.Log
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebView
 import android.widget.FrameLayout
 import android.widget.Toast
@@ -28,6 +31,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.webkit.WebViewCompat
 import com.google.android.material.snackbar.Snackbar
 import java.util.concurrent.Executors
 import kotlin.math.roundToInt
@@ -46,8 +50,11 @@ class MainActivity : AppCompatActivity() {
     private lateinit var rootContainer: FrameLayout
     private lateinit var statusBarScrimView: View
     private lateinit var webView: WebView
+    private lateinit var bridge: WebAppBridge
     private lateinit var documentCoordinator: NativeDocumentCoordinator
     private lateinit var cameraPermissionCoordinator: CameraPermissionCoordinator
+    private var webCanvasColor: Int = LIGHT_CANVAS_BG
+    private val rendererGoneHistory = ArrayDeque<Long>()
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private val splashTimeoutRunnable = Runnable { isWebViewReady = true }
@@ -65,6 +72,7 @@ class MainActivity : AppCompatActivity() {
     private var lastImeCssPx: Int = 0
 
     companion object {
+        private const val TAG = "PartsNote"
         private const val CAMERA_PERMISSION_REQ_CODE = 1001
         private const val NOTIF_PERMISSION_REQ_CODE = 1002
         private const val SPLASH_FALLBACK_TIMEOUT_MS = 900L
@@ -92,6 +100,7 @@ class MainActivity : AppCompatActivity() {
         setupNotificationsAndWorkers()
         captureNotificationDeepLink(intent)
 
+        Log.i(TAG, "WebView package: ${webViewPackageLabel()}")
         webView.loadUrl(WebViewConfigurator.APP_ENTRY_URL)
     }
 
@@ -153,6 +162,7 @@ class MainActivity : AppCompatActivity() {
             if (::windowShell.isInitialized) windowShell.setBackgroundColor(navColor)
             if (::rootContainer.isInitialized) rootContainer.setBackgroundColor(navColor)
             if (::statusBarScrimView.isInitialized) statusBarScrimView.setBackgroundColor(statusBgColor)
+            webCanvasColor = canvasColor
             if (::webView.isInitialized) webView.setBackgroundColor(canvasColor)
         }
     }
@@ -192,14 +202,8 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
-        webView = WebView(this).apply {
-            setBackgroundColor(initialCanvasBg)
-            setLayerType(View.LAYER_TYPE_HARDWARE, null)
-            layoutParams = FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.MATCH_PARENT
-            )
-        }
+        webCanvasColor = initialCanvasBg
+        webView = createWebView(initialCanvasBg)
 
         statusBarScrimView = View(this).apply {
             setBackgroundColor(initialStatusBg)
@@ -239,6 +243,15 @@ class MainActivity : AppCompatActivity() {
         ViewCompat.requestApplyInsets(rootContainer)
     }
 
+    private fun createWebView(canvasColor: Int): WebView = WebView(this).apply {
+        setBackgroundColor(canvasColor)
+        setLayerType(View.LAYER_TYPE_HARDWARE, null)
+        layoutParams = FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.MATCH_PARENT
+        )
+    }
+
     private fun notifyWebKeyboardInset(visible: Boolean, imeCssPx: Int, force: Boolean = false) {
         val safePx = if (visible) imeCssPx.coerceAtLeast(0) else 0
         val effectiveVisible = visible && safePx > 0
@@ -269,13 +282,17 @@ class MainActivity : AppCompatActivity() {
             requestCode = CAMERA_PERMISSION_REQ_CODE
         )
 
-        val bridge = WebAppBridge(
+        bridge = WebAppBridge(
             activity = this,
             webViewProvider = { webView },
             documentCoordinator = documentCoordinator,
             externalUrlOpener = { url -> ExternalUrlPolicy.openSafeExternalUrl(this, url) }
         )
 
+        configureWebView()
+    }
+
+    private fun configureWebView() {
         WebViewConfigurator.configure(
             activity = this,
             webView = webView,
@@ -286,8 +303,38 @@ class MainActivity : AppCompatActivity() {
                 isWebViewReady = true
                 if (lastImeVisible) notifyWebKeyboardInset(true, lastImeCssPx, force = true)
                 dispatchPendingMaintDeepLink()
-            }
+            },
+            onRendererGone = ::handleRenderProcessGone
         )
+    }
+
+    private fun handleRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+        Log.w(
+            TAG,
+            "WebView renderer gone: didCrash=${detail.didCrash()}, " +
+                "priorityAtExit=${detail.rendererPriorityAtExit()}, webView=${webViewPackageLabel()}"
+        )
+        if (view !== webView || isFinishing || isDestroyed) return true
+        (view.parent as? ViewGroup)?.removeView(view)
+        view.destroy()
+
+        if (!RendererRecoveryPolicy.registerAndShouldRecover(rendererGoneHistory, SystemClock.elapsedRealtime())) {
+            finish()
+            return true
+        }
+
+        cameraPermissionCoordinator.cleanup()
+        webView = createWebView(webCanvasColor)
+        rootContainer.addView(webView, 0)
+        configureWebView()
+        webView.loadUrl(WebViewConfigurator.APP_ENTRY_URL)
+        Toast.makeText(this, getString(R.string.webview_reloaded_toast), Toast.LENGTH_LONG).show()
+        return true
+    }
+
+    private fun webViewPackageLabel(): String {
+        val pkg = WebViewCompat.getCurrentWebViewPackage(this) ?: return "unknown"
+        return "${pkg.packageName} ${pkg.versionName}"
     }
 
     private fun setupBackPressHandler() {

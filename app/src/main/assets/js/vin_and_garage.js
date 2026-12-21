@@ -1068,7 +1068,9 @@ import { clampKmValue, createUniqueId, escapeHtmlSafe, persistAllStateToStorage 
       const titleEl = document.getElementById("postAddCarModalTitle");
       if (titleEl) titleEl.textContent = `${carObj ? carObj.name : "내 차량"} 등록 완료!`;
       const kmInp = document.getElementById("postAddCarKmInput");
-      if (kmInp) kmInp.value = (carObj && carObj.currentKm > 0) ? String(carObj.currentKm) : "";
+      const prefillKm = (carObj && carObj.currentKm > 0) ? carObj.currentKm : store.pendingHomeKm;
+      store.pendingHomeKm = 0;
+      if (kmInp) kmInp.value = prefillKm > 0 ? String(prefillKm) : "";
       const modal = document.getElementById("postAddCarSetupModal");
       if (modal) modal.classList.add("open");
     }

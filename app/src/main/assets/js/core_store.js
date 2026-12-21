@@ -466,7 +466,7 @@ import { decodeVinLive, renderCatalog } from "./vin_and_garage.js";
     export function ensureInputVisibleOnKeyboard(el, immediate = false) {
       if (!el || typeof el.getBoundingClientRect !== "function") return;
       const scrollParent = typeof el.closest === "function"
-        ? el.closest(".sheet-scroll-body, .fullpage-window-body, .tab-view")
+        ? el.closest(".sheet-scroll-body, .mpc-center-popup-body, .fullpage-window-body, .tab-view")
         : null;
       if (!scrollParent || typeof scrollParent.getBoundingClientRect !== "function") return;
 
@@ -475,7 +475,7 @@ import { decodeVinLive, renderCatalog } from "./vin_and_garage.js";
           if (typeof document !== "undefined" && document.activeElement && document.activeElement !== el) return;
           const elRect = el.getBoundingClientRect();
           const parentRect = scrollParent.getBoundingClientRect();
-          const isSheetBody = Boolean(scrollParent.classList && scrollParent.classList.contains("sheet-scroll-body"));
+          const isSheetBody = Boolean(scrollParent.classList && (scrollParent.classList.contains("sheet-scroll-body") || scrollParent.classList.contains("mpc-center-popup-body")));
           const visibleTop = parentRect.top + 12;
           const winH = (typeof window !== "undefined" && window.innerHeight) ? window.innerHeight : parentRect.bottom;
           const visibleBottom = isSheetBody

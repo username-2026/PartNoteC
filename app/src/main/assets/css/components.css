@@ -234,7 +234,10 @@ select {
 .mp-switch::before {
   content: "";
   position: absolute;
-  inset: -9px -4px;
+  top: -9px;
+  right: -4px;
+  bottom: -9px;
+  left: -4px;
 }
 
 .mp-switch.on {
@@ -925,7 +928,10 @@ select:focus {
 
 #mpcDatePickerModal {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: none;
   align-items: center;
   justify-content: center;
@@ -1034,10 +1040,12 @@ select:focus {
 }
 
 .mpc-center-popup-card {
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 390px;
   max-height: 86vh;
-  overflow-y: auto;
+  overflow: hidden;
   background: var(--mp-surface, #FFFFFF);
   color: var(--mp-grey-900);
   border-radius: var(--radius-xl);
@@ -1045,6 +1053,24 @@ select:focus {
   border: 1px solid var(--mpc-border, rgba(15, 23, 42, 0.08));
   box-shadow: var(--shadow-overlay);
   animation: mpcPopupScaleIn 0.22s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.mpc-center-popup-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.mpc-center-popup-footer {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: 16px;
+}
+
+.mpc-center-popup-footer > * + * {
+  margin-top: 8px;
 }
 
 .mpc-warn-surface {
@@ -1511,7 +1537,10 @@ textarea {
 .scan-result-shake::after {
   content: "";
   position: absolute;
-  inset: -1.5px;
+  top: -1.5px;
+  right: -1.5px;
+  bottom: -1.5px;
+  left: -1.5px;
   border-radius: inherit;
   box-shadow: 0 0 0 3px currentColor;
   opacity: 0;
@@ -1931,7 +1960,8 @@ textarea {
 .pass-btn::after {
   content: "";
   position: absolute;
-  inset: auto;
+  right: auto;
+  bottom: auto;
   top: 50%;
   left: 50%;
   width: max(100%, 48px);
