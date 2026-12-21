@@ -596,6 +596,55 @@ runSuite("7. 정비 소모율 계산(주행거리/기간 선도래) · 완료 �
   assert.strictEqual(maintFixCheck.expTotal, 40000, "차량 유지비 3종 합산 오류");
   assert.strictEqual(maintFixCheck.savedCountAfterDel, 1, "활성 차량 삭제 시 localStorage 즉시 영속화 실패");
 
+  // 달력 기준 기간 계산: 말일 보정 · 윤년 · 실제 월 길이(30일 근사 금지)
+  const calCheck = vm.runInContext(`
+    (() => {
+      const d = (iso) => isoToDayNumber(iso);
+      const def = MAINT_CATALOG_ITEMS.find(x => x.key === "CABIN_FILTER");
+      const car = {
+        id: "car-cal", name: "달력 테스트", fuelType: "가솔린", currentKm: 1000,
+        maintRecords: { CABIN_FILTER: { recorded: true, lastKm: 1000, lastDate: "2026-01-31", intervalKm: 10000, intervalMonths: 1, logs: [] } },
+        nonPeriodicLogs: {}
+      };
+      const ev = computeMaintItemEval(car, def, new Date(2026, 1, 28, 15, 0, 0));
+      const evMid = computeMaintItemEval(car, def, new Date(2026, 1, 14, 9, 0, 0));
+      return {
+        jan31Plus1: addCalendarMonths(d("2026-01-31"), 1) === d("2026-02-28"),
+        leapPlus1: addCalendarMonths(d("2028-01-31"), 1) === d("2028-02-29"),
+        aug31Plus6: addCalendarMonths(d("2026-08-31"), 6) === d("2027-02-28"),
+        invalidIso: isoToDayNumber("2026-02-30"),
+        period58: formatPeriodKo(calendarPeriodBetween(d("2026-01-15"), d("2026-03-14"))),
+        periodYear: formatPeriodKo(calendarPeriodBetween(d("2025-12-21"), d("2026-12-21"))),
+        periodFeb: formatPeriodKo(calendarPeriodBetween(d("2026-01-31"), d("2026-02-28"))),
+        oneMonthTotal: ev.totalDays,
+        oneMonthRemain: ev.remainDays,
+        oneMonthPct: ev.datePct,
+        oneMonthElapsed: ev.elapsedLabel,
+        oneMonthNext: ev.nextDateLabel,
+        midElapsed: evMid.elapsedLabel,
+        midRemain: formatRemainPeriodKo(evMid.remainDays, evMid.remainPeriod),
+        remainToday: formatRemainPeriodKo(0, { years: 0, months: 0, days: 0 }),
+        remainOver: formatRemainPeriodKo(-40, calendarPeriodBetween(d("2026-01-31"), d("2026-03-12")))
+      };
+    })()
+  `, sandbox);
+  assert(calCheck.jan31Plus1, "1월 31일 + 1개월이 2월 28일로 보정되지 않음");
+  assert(calCheck.leapPlus1, "윤년 1월 31일 + 1개월이 2월 29일로 보정되지 않음");
+  assert(calCheck.aug31Plus6, "8월 31일 + 6개월이 2월 28일로 보정되지 않음");
+  assert.strictEqual(calCheck.invalidIso, null, "존재하지 않는 날짜(2월 30일)를 걸러내지 못함");
+  assert.strictEqual(calCheck.period58, "1개월 27일", `달력 기준 기간 계산 오류(30일 근사 의심): ${calCheck.period58}`);
+  assert.strictEqual(calCheck.periodYear, "1년", `1년 기간 계산 오류: ${calCheck.periodYear}`);
+  assert.strictEqual(calCheck.periodFeb, "1개월", `말일 기준 1개월 계산 오류: ${calCheck.periodFeb}`);
+  assert.strictEqual(calCheck.oneMonthTotal, 28, `1월 31일 교체 · 1개월 주기 일수가 실제 달 길이(28일)와 다름: ${calCheck.oneMonthTotal}`);
+  assert.strictEqual(calCheck.oneMonthRemain, 0, `2월 28일 기준 남은 일수 오류: ${calCheck.oneMonthRemain}`);
+  assert.strictEqual(calCheck.oneMonthPct, 100, `2월 28일 기준 기간 소모율 오류: ${calCheck.oneMonthPct}`);
+  assert.strictEqual(calCheck.oneMonthElapsed, "1개월 경과", `경과 표기 오류: ${calCheck.oneMonthElapsed}`);
+  assert.strictEqual(calCheck.oneMonthNext, "26년 2월", `다음 예정 월 오류: ${calCheck.oneMonthNext}`);
+  assert.strictEqual(calCheck.midElapsed, "14일 경과", `월 중간 경과 표기 오류: ${calCheck.midElapsed}`);
+  assert.strictEqual(calCheck.midRemain, "14일 남음", `월 중간 남은 기간 표기 오류: ${calCheck.midRemain}`);
+  assert.strictEqual(calCheck.remainToday, "오늘까지", `교체 당일 표기 오류: ${calCheck.remainToday}`);
+  assert.strictEqual(calCheck.remainOver, "1개월 12일 지났어요", `초과 기간 표기 오류: ${calCheck.remainOver}`);
+
   vm.runInContext(`
     requestDeleteMyCar("car-t1");
     executePendingDeleteAction();

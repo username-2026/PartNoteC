@@ -2,7 +2,7 @@
 import { updateAllViews } from "./view_sync.js";
 import { getLocalTodayIso, showToast } from "./core_store.js";
 import { renderHistoryCalendarAndList } from "./ledger_calendar.js";
-import { MAINT_CATALOG_ITEMS, MAINT_NON_PERIODIC_ITEMS, computeMaintItemEval, ensureCarMaintAndSpecs, formatElapsedPeriodKo, getActiveCarObj, renderMaintIconBadge } from "./maint_catalog.js";
+import { MAINT_CATALOG_ITEMS, MAINT_NON_PERIODIC_ITEMS, computeMaintItemEval, ensureCarMaintAndSpecs, formatElapsedPeriodKo, formatPeriodKo, getActiveCarObj, renderMaintIconBadge } from "./maint_catalog.js";
 import { openMaintEditModal, renderHomeMaintAlertsAndTab, renderMaintExpenseSummaryCard, updateCarOdometerIfHigher } from "./maint_tab.js";
 import { openFullPageWindow } from "./navigation.js";
 import { store } from "./store.js";
@@ -15,19 +15,10 @@ import { deleteMyCar } from "./vin_and_garage.js";
     // =========================================================================
     let selectedWashTypeValue = "셀프세차";
 
-    export function formatRemainPeriodKo(remainDays) {
-      if (remainDays <= 0) {
-        return `${formatElapsedPeriodKo(Math.abs(remainDays)).replace(" 경과", "")} 지났어요`;
-      }
-      const years = Math.floor(remainDays / 365);
-      const remAfterY = remainDays % 365;
-      const months = Math.floor(remAfterY / 30);
-      const days = remAfterY % 30;
-      const parts = [];
-      if (years > 0) parts.push(`${years}년`);
-      if (months > 0) parts.push(`${months}개월`);
-      if (days > 0 || parts.length === 0) parts.push(`${days}일`);
-      return parts.join(" ") + " 남음";
+    export function formatRemainPeriodKo(remainDays, remainPeriod) {
+      if (remainDays === 0) return "오늘까지";
+      const period = remainPeriod || { years: 0, months: 0, days: Math.abs(remainDays) };
+      return remainDays < 0 ? `${formatPeriodKo(period)} 지났어요` : `${formatPeriodKo(period)} 남음`;
     }
 
     export function openMaintDetailScreen(itemKey, isNonPeriodic) {
@@ -108,7 +99,6 @@ import { deleteMyCar } from "./vin_and_garage.js";
 
       const intervalMonths = ev.intervalMonths || Math.max(1, Number(rec.intervalMonths) || def.defaultMonths);
       const intervalKm = ev.intervalKm || Math.max(1000, Number(rec.intervalKm) || def.defaultKm);
-      const elapsedDays = Number(ev.elapsedDays) || 0;
       const remainDays = Number(ev.remainDays) || 0;
       const datePct = ev.datePct || 1;
       const dateTone = ev.dateTone || "normal";
@@ -131,7 +121,7 @@ import { deleteMyCar } from "./vin_and_garage.js";
       const headlineStatus = (remainDays <= 0 || remainKm <= 0)
         ? `<span class="mpc-text-urgent">교체 시기가 지났어요</span>`
         : (datePct >= kmPct
-            ? `${escapeHtmlSafe(formatRemainPeriodKo(remainDays).replace(" 남음", ""))} 남음`
+            ? `${escapeHtmlSafe(formatRemainPeriodKo(remainDays, ev.remainPeriod))}`
             : `${remainKm.toLocaleString()}km 남음`);
       const nextTargetKm = (Number(rec.lastKm) || 0) + intervalKm;
 
@@ -169,9 +159,9 @@ import { deleteMyCar } from "./vin_and_garage.js";
           <div class="mpc-telemetry-grid">
             <div class="mpc-telemetry-tile">
               <div class="mpc-tele-head"><span>기간 기준</span><span>${intervalMonths}개월 주기</span></div>
-              <div class="mpc-tele-val">${escapeHtmlSafe(formatElapsedPeriodKo(elapsedDays))}</div>
+              <div class="mpc-tele-val">${escapeHtmlSafe(formatElapsedPeriodKo(ev.elapsedPeriod))}</div>
               <div class="mpc-tele-track"><div class="mpc-tele-fill ${dateTone}" style="width:${datePct}%;"></div></div>
-              <div class="mpc-tele-foot"><span>${escapeHtmlSafe(formatRemainPeriodKo(remainDays))}</span><span>${datePct}%</span></div>
+              <div class="mpc-tele-foot"><span>${escapeHtmlSafe(formatRemainPeriodKo(remainDays, ev.remainPeriod))}</span><span>${datePct}%</span></div>
             </div>
             <div class="mpc-telemetry-tile">
               <div class="mpc-tele-head"><span>주행거리 기준</span><span>${(intervalKm / 1000).toFixed(0)}k km</span></div>

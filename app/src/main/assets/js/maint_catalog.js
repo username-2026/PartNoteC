@@ -293,18 +293,60 @@ import { store } from "./store.js";
     }
 
 
-    export function formatElapsedPeriodKo(days) {
-      if (days <= 0) return "오늘 교체";
-      const years = Math.floor(days / 365);
-      const remAfterY = days % 365;
-      const months = Math.floor(remAfterY / 30);
-      const d = remAfterY % 30;
-      if (years > 0) return `${years}년 ${months > 0 ? months + "개월 " : ""}${d}일 경과`;
-      if (months > 0) return `${months}개월 ${d}일 경과`;
-      return `${d}일 경과`;
+    const DAY_MS = 86400000;
+
+    export function isoToDayNumber(iso) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+      if (!m) return null;
+      const y = Number(m[1]);
+      const mo = Number(m[2]) - 1;
+      const d = Number(m[3]);
+      const dt = new Date(Date.UTC(y, mo, d));
+      if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo || dt.getUTCDate() !== d) return null;
+      return dt.getTime() / DAY_MS;
     }
 
-    export function computeMaintItemEval(car, def) {
+    export function todayDayNumber(now = new Date()) {
+      return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / DAY_MS;
+    }
+
+    export function addCalendarMonths(dayNumber, months) {
+      const dt = new Date(dayNumber * DAY_MS);
+      const y = dt.getUTCFullYear();
+      const targetMonth = dt.getUTCMonth() + months;
+      const lastDay = new Date(Date.UTC(y, targetMonth + 1, 0)).getUTCDate();
+      return Date.UTC(y, targetMonth, Math.min(dt.getUTCDate(), lastDay)) / DAY_MS;
+    }
+
+    export function calendarPeriodBetween(fromDay, toDay) {
+      if (toDay <= fromDay) return { years: 0, months: 0, days: 0 };
+      const a = new Date(fromDay * DAY_MS);
+      const b = new Date(toDay * DAY_MS);
+      let months = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + (b.getUTCMonth() - a.getUTCMonth());
+      while (months > 0 && addCalendarMonths(fromDay, months) > toDay) months -= 1;
+      return {
+        years: Math.floor(months / 12),
+        months: months % 12,
+        days: toDay - addCalendarMonths(fromDay, months)
+      };
+    }
+
+    export function formatPeriodKo(period) {
+      const p = period || { years: 0, months: 0, days: 0 };
+      const parts = [];
+      if (p.years > 0) parts.push(`${p.years}년`);
+      if (p.months > 0) parts.push(`${p.months}개월`);
+      if (p.days > 0 || parts.length === 0) parts.push(`${p.days}일`);
+      return parts.join(" ");
+    }
+
+    export function formatElapsedPeriodKo(period) {
+      const p = period || { years: 0, months: 0, days: 0 };
+      if (p.years <= 0 && p.months <= 0 && p.days <= 0) return "오늘 교체";
+      return `${formatPeriodKo(p)} 경과`;
+    }
+
+    export function computeMaintItemEval(car, def, now = new Date()) {
       const rec = car.maintRecords[def.key];
       if (!rec || !rec.recorded) {
         return { def, recorded: false, effectiveRatio: -1 };
@@ -318,19 +360,21 @@ import { store } from "./store.js";
       const remainKm = intervalKm - drivenKm;
       const kmRatio = drivenKm / intervalKm;
 
-      const totalDays = intervalMonths * 30.4375;
-      let elapsedDays = 0;
-      let nextDateLabel = "";
-      if (rec.lastDate) {
-        const dt = new Date(rec.lastDate + "T00:00:00");
-        if (!isNaN(dt.getTime())) {
-          elapsedDays = Math.max(0, Math.floor((Date.now() - dt.getTime()) / 86400000));
-          // 말일(예: 31일)에서 setMonth() 호출 시 다음 달 오버플로(예: 2월 -> 3월) 방지
-          const nextDt = new Date(dt.getFullYear(), dt.getMonth() + intervalMonths, 1);
-          nextDateLabel = `${String(nextDt.getFullYear()).slice(2)}년 ${nextDt.getMonth() + 1}월`;
-        }
-      }
-      const remainDays = Math.round(totalDays - elapsedDays);
+      const todayDay = todayDayNumber(now);
+      const parsedLastDay = isoToDayNumber(rec.lastDate);
+      const lastDay = parsedLastDay === null ? todayDay : parsedLastDay;
+      const dueDay = addCalendarMonths(lastDay, intervalMonths);
+      const totalDays = Math.max(1, dueDay - lastDay);
+      const elapsedDays = Math.max(0, todayDay - lastDay);
+      const remainDays = totalDays - elapsedDays;
+      const elapsedPeriod = calendarPeriodBetween(lastDay, Math.max(lastDay, todayDay));
+      const remainPeriod = remainDays >= 0
+        ? calendarPeriodBetween(Math.max(lastDay, todayDay), dueDay)
+        : calendarPeriodBetween(dueDay, todayDay);
+      const dueDate = new Date(dueDay * DAY_MS);
+      const nextDateLabel = parsedLastDay === null
+        ? ""
+        : `${String(dueDate.getUTCFullYear()).slice(2)}년 ${dueDate.getUTCMonth() + 1}월`;
       const dateRatio = elapsedDays / totalDays;
 
       const datePct = Math.min(100, Math.max(1, Math.round(dateRatio * 100)));
@@ -347,7 +391,7 @@ import { store } from "./store.js";
       if (rawPct >= 95 || remainKm <= 0 || remainDays <= 0) tone = "urgent";
       else if (rawPct >= 80 || remainKm <= 1500 || remainDays <= 30) tone = "soon";
 
-      const elapsedLabel = byDate ? formatElapsedPeriodKo(elapsedDays) : `${drivenKm.toLocaleString()}km 경과`;
+      const elapsedLabel = byDate ? formatElapsedPeriodKo(elapsedPeriod) : `${drivenKm.toLocaleString()}km 경과`;
       const cycleLabel = byDate ? `${intervalMonths}개월` : `${intervalKm.toLocaleString()}km`;
       const nextDueLabel = tone === "urgent"
         ? "정비 필요"
@@ -360,9 +404,13 @@ import { store } from "./store.js";
         intervalKm,
         intervalMonths,
         elapsedDays,
+        elapsedPeriod,
+        totalDays,
         drivenKm,
         remainKm,
         remainDays,
+        remainPeriod,
+        byDate,
         datePct,
         kmPct,
         dateTone,

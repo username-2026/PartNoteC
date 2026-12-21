@@ -502,11 +502,7 @@ import { MAX_KM_VALUE, allocateBarPercents, clampCostValue, clampKmValue, compar
 
     export function formatMaintAlertMetricText(evalItem) {
       if (!evalItem) return "";
-      const intervalKm = Math.max(1000, Number(evalItem.intervalKm) || 10000);
-      const totalDays = Math.max(1, (Number(evalItem.intervalMonths) || 12) * 30.4375);
-      const kmRatio = (Number(evalItem.drivenKm) || 0) / intervalKm;
-      const dateRatio = (Number(evalItem.elapsedDays) || 0) / totalDays;
-      const byDate = dateRatio >= kmRatio;
+      const byDate = Boolean(evalItem.byDate);
       const isOverdue = Number(evalItem.rawPct || 0) >= 100;
       if (byDate) {
         const days = isOverdue
